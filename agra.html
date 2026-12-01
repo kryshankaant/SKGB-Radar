@@ -1,0 +1,1733 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sab Kuch Ghar Baithe News — Agra Editorial Control Room</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans, Inter & Hind -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'Inter', '"Hind"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        hindi: ['"Hind"', '"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        brandRed: '#E31E24',
+                        brandDark: '#111827',
+                        appleBg: '#F5F5F7',
+                        appleCard: '#FFFFFF',
+                        appleText: '#1D1D1F',
+                        appleSub: '#86868B',
+                    },
+                    boxShadow: {
+                        'apple': '0 2px 14px -2px rgba(0, 0, 0, 0.05), 0 1px 3px -1px rgba(0, 0, 0, 0.03)',
+                        'apple-hover': '0 10px 28px -6px rgba(0, 0, 0, 0.09), 0 2px 6px -1px rgba(0, 0, 0, 0.04)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #F5F5F7;
+            color: #1D1D1F;
+            font-family: 'Plus Jakarta Sans', 'Inter', 'Hind', -apple-system, BlinkMacSystemFont, sans-serif;
+            letter-spacing: -0.011em;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            -webkit-tap-highlight-color: transparent;
+        }
+        h1, h2, h3, h4 {
+            font-family: 'Plus Jakarta Sans', 'Hind', sans-serif;
+            letter-spacing: -0.02em;
+        }
+        .apple-glass {
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: saturate(180%) blur(20px);
+            -webkit-backdrop-filter: saturate(180%) blur(20px);
+        }
+        .apple-scroll::-webkit-scrollbar {
+            width: 5px;
+            height: 5px;
+        }
+        .apple-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .apple-scroll::-webkit-scrollbar-thumb {
+            background: rgba(0, 0, 0, 0.14);
+            border-radius: 9999px;
+        }
+        .apple-scroll::-webkit-scrollbar-thumb:hover {
+            background: rgba(0, 0, 0, 0.28);
+        }
+        @keyframes pulseFast {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.35; }
+        }
+        .animate-flash {
+            animation: pulseFast 1.3s infinite;
+        }
+        .bureau-chevron {
+            transition: transform 0.28s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        .bureau-open .bureau-chevron {
+            transform: rotate(180deg);
+        }
+        body.protected-room {
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            -webkit-touch-callout: none;
+        }
+        body.protected-room input,
+        body.protected-room textarea {
+            -webkit-user-select: text;
+            -moz-user-select: text;
+            -ms-user-select: text;
+            user-select: text;
+        }
+    </style>
+</head>
+<body oncontextmenu="return false;" ondragstart="return false;" class="protected-room min-h-screen flex flex-col justify-between selection:bg-red-500/15 selection:text-brandRed">
+
+    <!-- ==================== INTERNAL CONTROL ROOM LOGIN GATE ==================== -->
+    <div id="editorialLoginGate" class="fixed inset-0 z-[100] bg-[#F5F5F7]/95 backdrop-blur-2xl flex items-center justify-center p-4">
+        <div class="bg-white rounded-[28px] max-w-sm w-full p-7 shadow-2xl border border-black/[0.07] text-center space-y-5">
+            <div class="flex items-center justify-center">
+                <img id="loginBrandLogoImg" src="skgb.png" alt="Sab Kuch Ghar Baithe News" class="h-16 w-auto object-contain" onerror="this.classList.add('hidden'); document.getElementById('loginLogoFallback').classList.remove('hidden');">
+                <span id="loginLogoFallback" class="hidden text-xl font-extrabold text-[#D70015] tracking-tight">Sab Kuch Ghar Baithe News</span>
+            </div>
+            <div>
+                <h2 class="text-lg font-extrabold text-[#1D1D1F] tracking-tight">Sab Kuch Ghar Baithe News</h2>
+                <p class="text-xs font-semibold text-[#D70015] mt-0.5">Agra Editorial Control Room</p>
+                <p class="text-[11px] text-[#86868B] mt-2">Select your Editorial Desk and enter PIN to unlock.</p>
+            </div>
+
+            <form onsubmit="handleEditorialLogin(event)" class="space-y-3">
+                <div class="text-left">
+                    <label class="block text-[10.5px] font-bold text-[#86868B] uppercase tracking-wider mb-1 ml-1">Select Control Room Desk</label>
+                    <select id="editorialDeskSelect" class="w-full px-3.5 py-2.5 rounded-2xl bg-[#F5F5F7] border border-black/[0.08] text-xs font-bold text-[#1D1D1F] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#007AFF]/30">
+                        <option value="agra" selected>🕌 Agra Control Room (Active Desk)</option>
+                        <option value="aligarh">📍 Aligarh / Atrauli Control Room</option>
+                    </select>
+                </div>
+                <input type="password" id="editorialPinInput" inputmode="numeric" maxlength="12" required placeholder="Enter Access PIN" class="w-full px-4 py-3 rounded-2xl bg-[#F5F5F7] border border-black/[0.08] text-center text-sm font-bold tracking-widest text-[#1D1D1F] placeholder-[#86868B] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#007AFF]/30">
+                <p id="loginErrorMsg" class="hidden text-[11px] font-semibold text-[#FF3B30]">Incorrect PIN. Please try again.</p>
+                <button type="submit" class="w-full py-3 rounded-full bg-[#1D1D1F] hover:bg-black active:scale-[0.99] text-white text-xs font-bold tracking-wide shadow-sm transition-all">
+                    Unlock Control Room →
+                </button>
+            </form>
+
+            <p class="text-[10px] text-[#A1A1A6]">Protected Workspace • Authorized Personnel Only</p>
+        </div>
+    </div>
+
+    <!-- ==================== TOP APPLE FROSTED EDITORIAL HEADER ==================== -->
+    <header class="apple-glass border-b border-black/[0.07] sticky top-0 z-30 transition-all">
+        <div class="max-w-7xl mx-auto px-3.5 sm:px-6 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            
+            <!-- Left: Box-Free Original Logo + Title with Location Switcher -->
+            <div class="flex items-center gap-3.5 min-w-0">
+                <div onclick="document.getElementById('logoFileInput').click()" class="cursor-pointer group relative flex-shrink-0 flex items-center" title="Click to select or change original logo (skgb.png)">
+                    <img id="brandLogoImg" src="skgb.png" alt="Sab Kuch Ghar Baithe News" class="h-11 sm:h-12 w-auto object-contain transition-transform duration-200 group-hover:scale-[1.03]" onerror="this.classList.add('hidden'); document.getElementById('logoTextFallback').classList.remove('hidden');">
+                    <span id="logoTextFallback" class="hidden text-[#D70015] font-extrabold text-base sm:text-lg tracking-tight">
+                        SKGB News
+                    </span>
+                    <input type="file" id="logoFileInput" accept="image/*" class="hidden" onchange="handleLogoUpload(event)">
+                </div>
+
+                <div class="min-w-0 border-l border-black/[0.08] pl-3.5">
+                    <h1 class="text-base sm:text-lg font-extrabold text-[#1D1D1F] tracking-tight leading-tight truncate">Sab Kuch Ghar Baithe News</h1>
+                    <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 mt-0.5">
+                        <span class="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#D70015] tracking-wide">
+                            <span class="w-1.5 h-1.5 rounded-full bg-[#FF3B30] animate-flash"></span>
+                            Editorial Control Room
+                        </span>
+                        <span class="text-black/20">•</span>
+                        <select onchange="switchEditorialLocation(this.value)" title="Switch Editorial City Desk" class="text-[11px] font-bold text-[#007AFF] bg-blue-500/10 hover:bg-blue-500/15 px-2 py-0.5 rounded-full border border-blue-200/70 focus:outline-none cursor-pointer">
+                            <option value="agra" selected>🕌 Agra Desk</option>
+                            <option value="aligarh">📍 Aligarh / Atrauli</option>
+                        </select>
+                        <span class="text-black/20 hidden sm:inline">•</span>
+                        <span id="liveClock" class="text-[11px] font-medium text-[#86868B] tabular-nums truncate"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Useful Editorial Tools -->
+            <div class="flex items-center gap-2 flex-shrink-0">
+                <form onsubmit="handleQuickWebNewsSearch(event)" class="relative flex-1 sm:w-64">
+                    <span class="absolute left-3 top-1/2 -translate-y-1/2 text-[#86868B] text-xs pointer-events-none">🔍</span>
+                    <input type="text" id="quickWebNewsInput" placeholder="Search Agra or any topic on Google News..." class="w-full pl-8 pr-3 py-1.5 rounded-full bg-black/[0.05] hover:bg-black/[0.07] focus:bg-white border border-transparent focus:border-[#007AFF] text-xs font-medium text-[#1D1D1F] placeholder-[#86868B] focus:outline-none focus:ring-2 focus:ring-[#007AFF]/25 transition-all">
+                </form>
+
+                <button type="button" onclick="openBlankDraftModal()" class="px-3.5 py-1.5 rounded-full bg-[#1D1D1F] hover:bg-black active:scale-95 text-white text-xs font-semibold flex items-center gap-1.5 transition-all shadow-xs flex-shrink-0" title="Write a fresh news copy or press note">
+                    <span>✍️</span>
+                    <span>Write Copy</span>
+                </button>
+
+                <button type="button" onclick="toggleAppleThemeMode()" id="themeToggleBtn" class="w-8 h-8 rounded-full bg-black/[0.05] hover:bg-black/[0.1] active:scale-95 text-[#1D1D1F] flex items-center justify-center text-xs transition-all flex-shrink-0" title="Switch Day / Night Eye-Comfort Mode">
+                    🌙
+                </button>
+
+                <button type="button" onclick="lockControlRoom()" class="w-8 h-8 rounded-full bg-black/[0.05] hover:bg-red-500/10 hover:text-[#D70015] active:scale-95 text-[#1D1D1F] flex items-center justify-center text-xs transition-all flex-shrink-0" title="Lock Control Room">
+                    🔒
+                </button>
+            </div>
+        </div>
+
+        <!-- Live Newsroom Breaking Wire Bar -->
+        <div class="bg-[#1D1D1F] text-white border-t border-white/10">
+            <div class="max-w-7xl mx-auto px-3.5 sm:px-6 py-1.5 flex items-center justify-between gap-3 text-[11px]">
+                <div class="flex items-center gap-2 min-w-0 flex-1">
+                    <span class="px-2 py-0.5 rounded bg-[#FF3B30] text-white font-extrabold text-[9.5px] tracking-wider uppercase flex-shrink-0 flex items-center gap-1">
+                        <span class="w-1.5 h-1.5 rounded-full bg-white animate-flash"></span> AGRA LIVE
+                    </span>
+                    <p id="masterControlWire" class="truncate font-medium text-white/90">Monitoring Agra City, Tajganj, Sikandra, Fatehabad, Uttar Pradesh & National news wires in real time...</p>
+                </div>
+                <span class="hidden md:inline-flex items-center gap-1.5 text-[10px] font-semibold text-emerald-400 flex-shrink-0">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> FEED ACTIVE
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN WORKSPACE ==================== -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-3.5 sm:px-6 py-5 sm:py-7 space-y-7">
+
+        <!-- ==================== SECTION 1: 4 MAIN LIVE GOOGLE NEWS RADAR CARDS (AGRA EDITION) ==================== -->
+        <section aria-label="Agra Live News Radar">
+            <div class="flex items-center justify-between mb-3.5 px-0.5">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#FF3B30] animate-flash"></span>
+                    <h2 class="text-base sm:text-lg font-bold text-[#1D1D1F] tracking-tight">Agra Live News Radar <span class="text-[#86868B] font-medium text-xs sm:text-sm">(Today & Yesterday Top Headlines)</span></h2>
+                </div>
+                <span class="text-[11px] text-[#86868B] font-medium hidden sm:inline">Click any headline to read or tap '✍️' for an instant draft</span>
+            </div>
+
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
+                
+                <!-- Radar Card 1: Agra City Local Radar -->
+                <div class="bg-white rounded-[18px] sm:rounded-[22px] border border-red-200/70 shadow-apple hover:shadow-apple-hover transition-all duration-300 flex flex-col overflow-hidden">
+                    <div class="px-2.5 sm:px-4 py-2.5 sm:py-3 bg-gradient-to-r from-red-500/[0.15] via-rose-500/[0.08] to-red-500/[0.03] border-b border-red-200/60 flex items-center justify-between gap-1">
+                        <div class="flex items-center gap-1.5 sm:gap-2 min-w-0">
+                            <span class="w-2 h-2 rounded-full bg-[#FF3B30] animate-flash flex-shrink-0"></span>
+                            <h3 class="font-bold text-[11.5px] sm:text-[13px] text-[#991B1B] tracking-tight truncate" title="Latest Agra news from Google News">Agra (City Radar)</h3>
+                        </div>
+                        <span class="hidden sm:inline text-[10px] font-bold px-2 py-0.5 rounded-full bg-red-500/15 text-[#B91C1C] tracking-wider flex-shrink-0">AGRA</span>
+                    </div>
+                    <div id="radarTicker_agra_city" class="px-2.5 sm:px-3.5 py-1.5 bg-[#7F1D1D] text-white text-[10px] sm:text-[11px] font-medium truncate hidden"></div>
+                    <div id="radarList_agra_city" class="p-2 sm:p-3.5 space-y-1.5 sm:space-y-2.5 flex-1 max-h-64 overflow-y-auto apple-scroll divide-y divide-black/[0.05] text-xs">
+                        <p class="text-[#86868B] py-6 text-center text-[11px]">Loading latest Agra news...</p>
+                    </div>
+                </div>
+
+                <!-- Radar Card 2: Agra District & Rural (Fatehabad, Bah, Etmadpur, Kiraoli, Kheragarh) -->
+                <div class="bg-white rounded-[18px] sm:rounded-[22px] border border-blue-200/70 shadow-apple hover:shadow-apple-hover transition-all duration-300 flex flex-col overflow-hidden">
+                    <div class="px-2.5 sm:px-4 py-2.5 sm:py-3 bg-gradient-to-r from-blue-500/[0.15] via-sky-500/[0.08] to-blue-500/[0.03] border-b border-blue-200/60 flex items-center justify-between gap-1">
+                        <div class="flex items-center gap-1.5 sm:gap-2 min-w-0">
+                            <span class="w-2 h-2 rounded-full bg-[#007AFF] flex-shrink-0"></span>
+                            <h3 class="font-bold text-[11.5px] sm:text-[13px] text-[#1E3A8A] tracking-tight truncate">Agra District & Police</h3>
+                        </div>
+                        <span class="hidden sm:inline text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-500/15 text-[#1D4ED8] tracking-wider flex-shrink-0">DISTRICT</span>
+                    </div>
+                    <div id="radarTicker_agra_district" class="px-2.5 sm:px-3.5 py-1.5 bg-[#1E3A8A] text-white text-[10px] sm:text-[11px] font-medium truncate hidden"></div>
+                    <div id="radarList_agra_district" class="p-2 sm:p-3.5 space-y-1.5 sm:space-y-2.5 flex-1 max-h-64 overflow-y-auto apple-scroll divide-y divide-black/[0.05] text-xs">
+                        <p class="text-[#86868B] py-6 text-center text-[11px]">Loading Agra district & police news...</p>
+                    </div>
+                </div>
+
+                <!-- Radar Card 3: Uttar Pradesh State -->
+                <div class="bg-white rounded-[18px] sm:rounded-[22px] border border-amber-200/70 shadow-apple hover:shadow-apple-hover transition-all duration-300 flex flex-col overflow-hidden">
+                    <div class="px-2.5 sm:px-4 py-2.5 sm:py-3 bg-gradient-to-r from-amber-500/[0.16] via-orange-500/[0.08] to-amber-500/[0.03] border-b border-amber-200/60 flex items-center justify-between gap-1">
+                        <div class="flex items-center gap-1.5 sm:gap-2 min-w-0">
+                            <span class="w-2 h-2 rounded-full bg-[#FF9500] flex-shrink-0"></span>
+                            <h3 class="font-bold text-[11.5px] sm:text-[13px] text-[#9A3412] tracking-tight truncate">Uttar Pradesh (State Bureau)</h3>
+                        </div>
+                        <span class="hidden sm:inline text-[10px] font-bold px-2 py-0.5 rounded-full bg-orange-500/15 text-[#C2410C] tracking-wider flex-shrink-0">STATE</span>
+                    </div>
+                    <div id="radarTicker_up" class="px-2.5 sm:px-3.5 py-1.5 bg-[#7C2D12] text-white text-[10px] sm:text-[11px] font-medium truncate hidden"></div>
+                    <div id="radarList_up" class="p-2 sm:p-3.5 space-y-1.5 sm:space-y-2.5 flex-1 max-h-64 overflow-y-auto apple-scroll divide-y divide-black/[0.05] text-xs">
+                        <p class="text-[#86868B] py-6 text-center text-[11px]">Loading Uttar Pradesh news...</p>
+                    </div>
+                </div>
+
+                <!-- Radar Card 4: National & Press Releases -->
+                <div class="bg-white rounded-[18px] sm:rounded-[22px] border border-emerald-200/70 shadow-apple hover:shadow-apple-hover transition-all duration-300 flex flex-col overflow-hidden">
+                    <div class="px-2.5 sm:px-4 py-2.5 sm:py-3 bg-gradient-to-r from-emerald-500/[0.15] via-teal-500/[0.08] to-emerald-500/[0.03] border-b border-emerald-200/60 flex items-center justify-between gap-1">
+                        <div class="flex items-center gap-1.5 sm:gap-2 min-w-0">
+                            <span class="w-2 h-2 rounded-full bg-[#34C759] flex-shrink-0"></span>
+                            <h3 class="font-bold text-[11.5px] sm:text-[13px] text-[#065F46] tracking-tight truncate">National & Press Releases</h3>
+                        </div>
+                        <span class="hidden sm:inline text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-[#047857] tracking-wider flex-shrink-0">PIB / NATION</span>
+                    </div>
+                    <div id="radarTicker_national" class="px-2.5 sm:px-3.5 py-1.5 bg-[#064E3B] text-white text-[10px] sm:text-[11px] font-medium truncate hidden"></div>
+                    <div id="radarList_national" class="p-2 sm:p-3.5 space-y-1.5 sm:space-y-2.5 flex-1 max-h-64 overflow-y-auto apple-scroll divide-y divide-black/[0.05] text-xs">
+                        <p class="text-[#86868B] py-6 text-center text-[11px]">Loading national & press releases...</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==================== SECTION 2: 4 MAJOR NEWSPAPERS - AGRA ONLY ==================== -->
+        <section aria-label="Agra Major Newspapers Radar">
+            <div class="flex items-center justify-between mb-3.5 px-0.5">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#FF9500] animate-flash"></span>
+                    <h2 class="text-base sm:text-lg font-bold text-[#1D1D1F] tracking-tight">Agra Special Newspaper Desk <span class="text-[#86868B] font-medium text-xs sm:text-sm">— Agra News Only</span></h2>
+                </div>
+                <span class="text-[11px] text-[#86868B] font-medium hidden sm:inline">Amar Ujala • Dainik Bhaskar • Dainik Jagran • Hindustan</span>
+            </div>
+
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4 items-stretch">
+                
+                <!-- Newspaper Card 1: Amar Ujala - Agra -->
+                <div class="bg-white rounded-[18px] sm:rounded-[22px] border border-rose-200/75 shadow-apple hover:shadow-apple-hover transition-all duration-300 flex flex-col overflow-hidden">
+                    <div class="px-2.5 sm:px-3.5 py-2 sm:py-2.5 bg-gradient-to-r from-rose-500/[0.14] via-red-500/[0.07] to-white border-b border-rose-200/60 flex items-center justify-between gap-1.5">
+                        <div class="flex items-center gap-2 min-w-0">
+                            <div class="h-8 sm:h-9 px-2 rounded-xl bg-white border border-rose-200 shadow-2xs flex items-center justify-center flex-shrink-0">
+                                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Amar_Ujala_Logo.png" onerror="this.onerror=null;this.src='https://www.google.com/s2/favicons?domain=amarujala.com&sz=128';" alt="Amar Ujala" class="h-4 sm:h-5 w-auto max-w-[82px] sm:max-w-[96px] object-contain">
+                            </div>
+                            <span class="font-bold text-[10.5px] sm:text-xs text-[#9F1239] truncate">Agra</span>
+                        </div>
+                        <a href="https://news.google.com/search?q=site%3Aamarujala.com+%E0%A4%86%E0%A4%97%E0%A4%B0%E0%A4%BE&hl=hi&gl=IN&ceid=IN:hi" target="_blank" rel="noopener noreferrer" class="text-[10px] sm:text-[11px] font-semibold px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full bg-rose-500/15 hover:bg-[#E11D48] hover:text-white text-[#BE123C] transition-all flex-shrink-0">All ↗</a>
+                    </div>
+                    <div id="radarTicker_agra_amarujala" class="px-2.5 sm:px-3.5 py-1.5 bg-[#881337] text-white text-[10px] sm:text-[11px] font-medium truncate hidden"></div>
+                    <div id="radarList_agra_amarujala" class="p-2 sm:p-3.5 space-y-1.5 sm:space-y-2.5 flex-1 max-h-64 overflow-y-auto apple-scroll divide-y divide-black/[0.05] text-xs">
+                        <p class="text-[#86868B] py-5 text-center text-[11px]">Loading Amar Ujala (Agra)...</p>
+                    </div>
+                </div>
+
+                <!-- Newspaper Card 2: Dainik Bhaskar - Agra -->
+                <div class="bg-white rounded-[18px] sm:rounded-[22px] border border-orange-200/75 shadow-apple hover:shadow-apple-hover transition-all duration-300 flex flex-col overflow-hidden">
+                    <div class="px-2.5 sm:px-3.5 py-2 sm:py-2.5 bg-gradient-to-r from-orange-500/[0.15] via-amber-500/[0.08] to-white border-b border-orange-200/60 flex items-center justify-between gap-1.5">
+                        <div class="flex items-center gap-2 min-w-0">
+                            <div class="h-8 sm:h-9 px-2 rounded-xl bg-white border border-orange-200 shadow-2xs flex items-center justify-center flex-shrink-0">
+                                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Dainik_Bhaskar_Logo.svg" onerror="this.onerror=null;this.src='https://www.google.com/s2/favicons?domain=bhaskar.com&sz=128';" alt="Dainik Bhaskar" class="h-4 sm:h-5 w-auto max-w-[82px] sm:max-w-[96px] object-contain">
+                            </div>
+                            <span class="font-bold text-[10.5px] sm:text-xs text-[#9A3412] truncate">Agra</span>
+                        </div>
+                        <a href="https://news.google.com/search?q=site%3Abhaskar.com+%E0%A4%86%E0%A4%97%E0%A4%B0%E0%A4%BE&hl=hi&gl=IN&ceid=IN:hi" target="_blank" rel="noopener noreferrer" class="text-[10px] sm:text-[11px] font-semibold px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full bg-orange-500/15 hover:bg-[#EA580C] hover:text-white text-[#C2410C] transition-all flex-shrink-0">All ↗</a>
+                    </div>
+                    <div id="radarTicker_agra_bhaskar" class="px-2.5 sm:px-3.5 py-1.5 bg-[#7C2D12] text-white text-[10px] sm:text-[11px] font-medium truncate hidden"></div>
+                    <div id="radarList_agra_bhaskar" class="p-2 sm:p-3.5 space-y-1.5 sm:space-y-2.5 flex-1 max-h-64 overflow-y-auto apple-scroll divide-y divide-black/[0.05] text-xs">
+                        <p class="text-[#86868B] py-5 text-center text-[11px]">Loading Dainik Bhaskar (Agra)...</p>
+                    </div>
+                </div>
+
+                <!-- Newspaper Card 3: Dainik Jagran - Agra -->
+                <div class="bg-white rounded-[18px] sm:rounded-[22px] border border-purple-200/75 shadow-apple hover:shadow-apple-hover transition-all duration-300 flex flex-col overflow-hidden">
+                    <div class="px-2.5 sm:px-3.5 py-2 sm:py-2.5 bg-gradient-to-r from-purple-500/[0.14] via-indigo-500/[0.07] to-white border-b border-purple-200/60 flex items-center justify-between gap-1.5">
+                        <div class="flex items-center gap-2 min-w-0">
+                            <div class="h-8 sm:h-9 px-2 rounded-xl bg-white border border-purple-200 shadow-2xs flex items-center justify-center flex-shrink-0">
+                                <img src="djlogo.png" onerror="this.onerror=null;this.src='https://commons.wikimedia.org/wiki/Special:FilePath/Dainik_Jagran_newspaper_logo.jpg';" alt="Dainik Jagran" class="h-5 sm:h-6 w-auto max-w-[92px] sm:max-w-[110px] object-contain">
+                            </div>
+                            <span class="font-bold text-[10.5px] sm:text-xs text-[#581C87] truncate">Agra</span>
+                        </div>
+                        <a href="https://news.google.com/search?q=site%3Ajagran.com+%E0%A4%86%E0%A4%97%E0%A4%B0%E0%A4%BE&hl=hi&gl=IN&ceid=IN:hi" target="_blank" rel="noopener noreferrer" class="text-[10px] sm:text-[11px] font-semibold px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full bg-purple-500/15 hover:bg-[#7E22CE] hover:text-white text-[#6B21A8] transition-all flex-shrink-0">All ↗</a>
+                    </div>
+                    <div id="radarTicker_agra_jagran" class="px-2.5 sm:px-3.5 py-1.5 bg-[#4C1D95] text-white text-[10px] sm:text-[11px] font-medium truncate hidden"></div>
+                    <div id="radarList_agra_jagran" class="p-2 sm:p-3.5 space-y-1.5 sm:space-y-2.5 flex-1 max-h-64 overflow-y-auto apple-scroll divide-y divide-black/[0.05] text-xs">
+                        <p class="text-[#86868B] py-5 text-center text-[11px]">Loading Dainik Jagran (Agra)...</p>
+                    </div>
+                </div>
+
+                <!-- Newspaper Card 4: Hindustan - Agra -->
+                <div class="bg-white rounded-[18px] sm:rounded-[22px] border border-sky-200/75 shadow-apple hover:shadow-apple-hover transition-all duration-300 flex flex-col overflow-hidden">
+                    <div class="px-2.5 sm:px-3.5 py-2 sm:py-2.5 bg-gradient-to-r from-sky-500/[0.15] via-blue-500/[0.08] to-white border-b border-sky-200/60 flex items-center justify-between gap-1.5">
+                        <div class="flex items-center gap-2 min-w-0">
+                            <div class="h-8 sm:h-9 px-2 rounded-xl bg-white border border-sky-200 shadow-2xs flex items-center justify-center flex-shrink-0">
+                                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Hindustan_Newspaper_Logo.png" onerror="this.onerror=null;this.src='https://www.google.com/s2/favicons?domain=livehindustan.com&sz=128';" alt="Hindustan" class="h-4 sm:h-5 w-auto max-w-[82px] sm:max-w-[96px] object-contain">
+                            </div>
+                            <span class="font-bold text-[10.5px] sm:text-xs text-[#075985] truncate">Agra</span>
+                        </div>
+                        <a href="https://news.google.com/search?q=site%3Alivehindustan.com+%E0%A4%86%E0%A4%97%E0%A4%B0%E0%A4%BE&hl=hi&gl=IN&ceid=IN:hi" target="_blank" rel="noopener noreferrer" class="text-[10px] sm:text-[11px] font-semibold px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full bg-sky-500/15 hover:bg-[#0284C7] hover:text-white text-[#0369A1] transition-all flex-shrink-0">All ↗</a>
+                    </div>
+                    <div id="radarTicker_agra_hindustan" class="px-2.5 sm:px-3.5 py-1.5 bg-[#0C4A6E] text-white text-[10px] sm:text-[11px] font-medium truncate hidden"></div>
+                    <div id="radarList_agra_hindustan" class="p-2 sm:p-3.5 space-y-1.5 sm:space-y-2.5 flex-1 max-h-64 overflow-y-auto apple-scroll divide-y divide-black/[0.05] text-xs">
+                        <p class="text-[#86868B] py-5 text-center text-[11px]">Loading Hindustan (Agra)...</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==================== SECTION 3: FOUR SEPARATE AGRA EDITORIAL BUREAU DRAWERS ==================== -->
+        <section aria-label="Agra Editorial Bureaus & Social Media Desk" class="space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 rounded-[22px] border border-black/[0.06] shadow-apple">
+                <div>
+                    <h2 class="text-base sm:text-lg font-bold text-[#1D1D1F] tracking-tight">Agra Editorial Bureaus & Public Figures Desk</h2>
+                    <p class="text-xs text-[#86868B] font-normal mt-0.5">Tap any profile DP to update photo • Open Facebook, X or Instagram directly alongside each name</p>
+                </div>
+                <div class="relative w-full sm:w-72">
+                    <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#86868B] text-xs pointer-events-none">🔍</span>
+                    <input type="text" id="bureauSearchInput" oninput="renderAllBureaus()" placeholder="Search Agra leader, officer or handle..." class="w-full pl-9 pr-4 py-2 rounded-full bg-[#F5F5F7] border border-black/[0.06] text-xs font-medium text-[#1D1D1F] placeholder-[#86868B] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#007AFF]/30 focus:border-[#007AFF] transition-all">
+                </div>
+            </div>
+
+            <!-- DRAWER 1: AGRA PUBLIC REPRESENTATIVES & CELEBRITIES / LEADERS (OPEN BY DEFAULT) -->
+            <div id="drawer_agra_leaders" class="bg-white rounded-[22px] border border-red-200/70 shadow-apple overflow-hidden bureau-open">
+                <div onclick="toggleBureauDrawer('agra_leaders')" class="w-full px-4 sm:px-5 py-3.5 bg-gradient-to-r from-red-500/[0.08] via-rose-500/[0.03] to-white hover:from-red-500/[0.12] flex items-center justify-between cursor-pointer select-none transition">
+                    <div class="flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-2xl bg-red-500/15 text-[#D70015] flex items-center justify-center text-base">🕌</span>
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <h3 class="font-bold text-sm sm:text-base text-[#1D1D1F] tracking-tight">Agra Public Representatives & Prominent Figures</h3>
+                                <span id="count_agra_leaders" class="px-2 py-0.5 rounded-full bg-[#FF3B30] text-white text-[11px] font-bold tabular-nums">12</span>
+                            </div>
+                            <p class="text-[11px] text-[#86868B] mt-0.5">Agra MPs, Ministers, MLAs, Mayor & key public figures</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="event.stopPropagation(); openAddCardModal('agra_leaders')" class="px-3 py-1.5 rounded-full bg-red-500/10 hover:bg-[#FF3B30] hover:text-white text-[#D70015] text-xs font-semibold transition-all">
+                            + Add
+                        </button>
+                        <svg class="w-5 h-5 text-[#86868B] bureau-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M19 9l-7 7-7-7"/></svg>
+                    </div>
+                </div>
+                <div id="body_agra_leaders" class="p-3 sm:p-4 border-t border-red-200/50 bg-red-500/[0.025]">
+                    <div id="grid_agra_leaders" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-2"></div>
+                </div>
+            </div>
+
+            <!-- DRAWER 2: AGRA POLICE & DISTRICT ADMINISTRATION (OPEN BY DEFAULT) -->
+            <div id="drawer_agra_admin" class="bg-white rounded-[22px] border border-blue-200/70 shadow-apple overflow-hidden bureau-open">
+                <div onclick="toggleBureauDrawer('agra_admin')" class="w-full px-4 sm:px-5 py-3.5 bg-gradient-to-r from-blue-500/[0.08] via-sky-500/[0.03] to-white hover:from-blue-500/[0.12] flex items-center justify-between cursor-pointer select-none transition">
+                    <div class="flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-2xl bg-blue-500/15 text-[#007AFF] flex items-center justify-center text-base">🏛️</span>
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <h3 class="font-bold text-sm sm:text-base text-[#1D1D1F] tracking-tight">Agra Police, Commissionerate & Administration</h3>
+                                <span id="count_agra_admin" class="px-2 py-0.5 rounded-full bg-[#007AFF] text-white text-[11px] font-bold tabular-nums">5</span>
+                            </div>
+                            <p class="text-[11px] text-[#86868B] mt-0.5">Agra Police Commissionerate, DM Agra, ADA, Nagar Nigam & Traffic Police</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="event.stopPropagation(); openAddCardModal('agra_admin')" class="px-3 py-1.5 rounded-full bg-blue-500/10 hover:bg-[#007AFF] hover:text-white text-[#007AFF] text-xs font-semibold transition-all">
+                            + Add
+                        </button>
+                        <svg class="w-5 h-5 text-[#86868B] bureau-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M19 9l-7 7-7-7"/></svg>
+                    </div>
+                </div>
+                <div id="body_agra_admin" class="p-3 sm:p-4 border-t border-blue-200/50 bg-blue-500/[0.025]">
+                    <div id="grid_agra_admin" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-2"></div>
+                </div>
+            </div>
+
+            <!-- DRAWER 3: STATE BUREAU (UTTAR PRADESH DESK) -->
+            <div id="drawer_state" class="bg-white rounded-[22px] border border-amber-200/70 shadow-apple overflow-hidden">
+                <div onclick="toggleBureauDrawer('state')" class="w-full px-4 sm:px-5 py-3.5 bg-gradient-to-r from-amber-500/[0.08] via-orange-500/[0.03] to-white hover:from-amber-500/[0.12] flex items-center justify-between cursor-pointer select-none transition">
+                    <div class="flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-2xl bg-orange-500/15 text-[#CC7700] flex items-center justify-center text-base">🗺️</span>
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <h3 class="font-bold text-sm sm:text-base text-[#1D1D1F] tracking-tight">State Bureau (Uttar Pradesh Desk)</h3>
+                                <span id="count_state" class="px-2 py-0.5 rounded-full bg-[#FF9500] text-white text-[11px] font-bold tabular-nums">2</span>
+                            </div>
+                            <p class="text-[11px] text-[#86868B] mt-0.5">State leadership, cabinet & official Uttar Pradesh handles</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="event.stopPropagation(); openAddCardModal('state')" class="px-3 py-1.5 rounded-full bg-orange-500/10 hover:bg-[#FF9500] hover:text-white text-[#CC7700] text-xs font-semibold transition-all">
+                            + Add
+                        </button>
+                        <svg class="w-5 h-5 text-[#86868B] bureau-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M19 9l-7 7-7-7"/></svg>
+                    </div>
+                </div>
+                <div id="body_state" class="hidden p-3 sm:p-4 border-t border-amber-200/50 bg-amber-500/[0.025]">
+                    <div id="grid_state" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-2"></div>
+                </div>
+            </div>
+
+            <!-- DRAWER 4: NATIONAL & PRESS RELEASE BUREAU -->
+            <div id="drawer_national" class="bg-white rounded-[22px] border border-emerald-200/70 shadow-apple overflow-hidden">
+                <div onclick="toggleBureauDrawer('national')" class="w-full px-4 sm:px-5 py-3.5 bg-gradient-to-r from-emerald-500/[0.08] via-teal-500/[0.03] to-white hover:from-emerald-500/[0.12] flex items-center justify-between cursor-pointer select-none transition">
+                    <div class="flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-2xl bg-emerald-500/15 text-[#248A3D] flex items-center justify-center text-base">🇮🇳</span>
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <h3 class="font-bold text-sm sm:text-base text-[#1D1D1F] tracking-tight">National Bureau & Press Releases (National Desk)</h3>
+                                <span id="count_national" class="px-2 py-0.5 rounded-full bg-[#34C759] text-white text-[11px] font-bold tabular-nums">2</span>
+                            </div>
+                            <p class="text-[11px] text-[#86868B] mt-0.5">Central leadership, ministries & official Press Information Bureau (PIB)</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="event.stopPropagation(); openAddCardModal('national')" class="px-3 py-1.5 rounded-full bg-emerald-500/10 hover:bg-[#34C759] hover:text-white text-[#248A3D] text-xs font-semibold transition-all">
+                            + Add
+                        </button>
+                        <svg class="w-5 h-5 text-[#86868B] bureau-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M19 9l-7 7-7-7"/></svg>
+                    </div>
+                </div>
+                <div id="body_national" class="hidden p-3 sm:p-4 border-t border-emerald-200/50 bg-emerald-500/[0.025]">
+                    <div id="grid_national" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-2"></div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ==================== SECTION 4: CONTROL ROOM EMERGENCY & AGRA POLICE HELPLINES ==================== -->
+        <section aria-label="Agra Emergency and Police Helpline Directory" class="bg-white rounded-[22px] border border-red-200/75 shadow-apple overflow-hidden">
+            <div class="px-4 sm:px-5 py-3 bg-gradient-to-r from-red-600/[0.1] via-amber-500/[0.05] to-white border-b border-red-200/60 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#FF3B30] animate-flash"></span>
+                    <h2 class="font-bold text-sm sm:text-base text-[#1D1D1F] tracking-tight">Control Room Emergency & Agra Commissionerate Police Helplines</h2>
+                </div>
+                <span class="text-[10.5px] font-semibold text-[#86868B]">Tap any number for instant call / verification</span>
+            </div>
+
+            <div class="p-3.5 sm:p-4 space-y-3">
+                <!-- Quick National & State Emergency Numbers -->
+                <div class="grid grid-cols-3 sm:grid-cols-6 gap-2">
+                    <a href="tel:112" class="p-2.5 rounded-2xl bg-red-500/[0.08] hover:bg-red-500/[0.15] border border-red-200/80 text-center transition">
+                        <p class="text-sm sm:text-base font-extrabold text-[#D70015] tabular-nums">112</p>
+                        <p class="text-[10px] font-bold text-[#1D1D1F] truncate">UP Police / Dial 112</p>
+                    </a>
+                    <a href="tel:108" class="p-2.5 rounded-2xl bg-emerald-500/[0.08] hover:bg-emerald-500/[0.15] border border-emerald-200/80 text-center transition">
+                        <p class="text-sm sm:text-base font-extrabold text-[#047857] tabular-nums">108</p>
+                        <p class="text-[10px] font-bold text-[#1D1D1F] truncate">Emergency Ambulance</p>
+                    </a>
+                    <a href="tel:101" class="p-2.5 rounded-2xl bg-orange-500/[0.08] hover:bg-orange-500/[0.15] border border-orange-200/80 text-center transition">
+                        <p class="text-sm sm:text-base font-extrabold text-[#C2410C] tabular-nums">101</p>
+                        <p class="text-[10px] font-bold text-[#1D1D1F] truncate">Fire Brigade</p>
+                    </a>
+                    <a href="tel:1930" class="p-2.5 rounded-2xl bg-blue-500/[0.08] hover:bg-blue-500/[0.15] border border-blue-200/80 text-center transition">
+                        <p class="text-sm sm:text-base font-extrabold text-[#0055D4] tabular-nums">1930</p>
+                        <p class="text-[10px] font-bold text-[#1D1D1F] truncate">Cyber Crime Helpline</p>
+                    </a>
+                    <a href="tel:1090" class="p-2.5 rounded-2xl bg-purple-500/[0.08] hover:bg-purple-500/[0.15] border border-purple-200/80 text-center transition">
+                        <p class="text-sm sm:text-base font-extrabold text-[#6B21A8] tabular-nums">1090</p>
+                        <p class="text-[10px] font-bold text-[#1D1D1F] truncate">Women Power Line</p>
+                    </a>
+                    <a href="tel:1076" class="p-2.5 rounded-2xl bg-amber-500/[0.08] hover:bg-amber-500/[0.15] border border-amber-200/80 text-center transition">
+                        <p class="text-sm sm:text-base font-extrabold text-[#B45309] tabular-nums">1076</p>
+                        <p class="text-[10px] font-bold text-[#1D1D1F] truncate">CM Helpline UP</p>
+                    </a>
+                </div>
+
+                <!-- Agra Commissionerate & Key Police Stations CUG Numbers -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+                    <a href="tel:9454400246" class="px-3 py-2 rounded-xl bg-[#F5F5F7] hover:bg-black/[0.06] border border-black/[0.05] flex items-center justify-between gap-2 transition">
+                        <span class="font-semibold text-[#1D1D1F] truncate">CP / SSP Agra</span>
+                        <span class="font-bold text-[#007AFF] tabular-nums flex-shrink-0">9454400246</span>
+                    </a>
+                    <a href="tel:9454401008" class="px-3 py-2 rounded-xl bg-[#F5F5F7] hover:bg-black/[0.06] border border-black/[0.05] flex items-center justify-between gap-2 transition">
+                        <span class="font-semibold text-[#1D1D1F] truncate">DCP City Agra</span>
+                        <span class="font-bold text-[#007AFF] tabular-nums flex-shrink-0">9454401008</span>
+                    </a>
+                    <a href="tel:9454402759" class="px-3 py-2 rounded-xl bg-[#F5F5F7] hover:bg-black/[0.06] border border-black/[0.05] flex items-center justify-between gap-2 transition">
+                        <span class="font-semibold text-[#1D1D1F] truncate">PS Tajganj</span>
+                        <span class="font-bold text-[#007AFF] tabular-nums flex-shrink-0">9454402759</span>
+                    </a>
+                    <a href="tel:9454402756" class="px-3 py-2 rounded-xl bg-[#F5F5F7] hover:bg-black/[0.06] border border-black/[0.05] flex items-center justify-between gap-2 transition">
+                        <span class="font-semibold text-[#1D1D1F] truncate">PS Sadar Bazar</span>
+                        <span class="font-bold text-[#007AFF] tabular-nums flex-shrink-0">9454402756</span>
+                    </a>
+                    <a href="tel:9454402757" class="px-3 py-2 rounded-xl bg-[#F5F5F7] hover:bg-black/[0.06] border border-black/[0.05] flex items-center justify-between gap-2 transition">
+                        <span class="font-semibold text-[#1D1D1F] truncate">PS Sikandra</span>
+                        <span class="font-bold text-[#007AFF] tabular-nums flex-shrink-0">9454402757</span>
+                    </a>
+                    <a href="tel:9454402753" class="px-3 py-2 rounded-xl bg-[#F5F5F7] hover:bg-black/[0.06] border border-black/[0.05] flex items-center justify-between gap-2 transition">
+                        <span class="font-semibold text-[#1D1D1F] truncate">PS Hariparvat</span>
+                        <span class="font-bold text-[#007AFF] tabular-nums flex-shrink-0">9454402753</span>
+                    </a>
+                    <a href="tel:9454402754" class="px-3 py-2 rounded-xl bg-[#F5F5F7] hover:bg-black/[0.06] border border-black/[0.05] flex items-center justify-between gap-2 transition">
+                        <span class="font-semibold text-[#1D1D1F] truncate">PS New Agra</span>
+                        <span class="font-bold text-[#007AFF] tabular-nums flex-shrink-0">9454402754</span>
+                    </a>
+                    <a href="tel:9454402763" class="px-3 py-2 rounded-xl bg-[#F5F5F7] hover:bg-black/[0.06] border border-black/[0.05] flex items-center justify-between gap-2 transition">
+                        <span class="font-semibold text-[#1D1D1F] truncate">PS Etmadpur</span>
+                        <span class="font-bold text-[#007AFF] tabular-nums flex-shrink-0">9454402763</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-white/80 backdrop-blur-md border-t border-black/[0.06] mt-10">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-col items-center justify-center text-center gap-1 text-[10.5px] sm:text-xs text-[#86868B]">
+            <p class="whitespace-nowrap truncate max-w-full">
+                <span class="font-semibold text-[#1D1D1F]">© 2026 Sab Kuch Ghar Baithe News</span>
+                <span class="mx-1.5 text-black/25">|</span>
+                <span class="font-medium">Developed by - <span class="text-[#1D1D1F] font-bold">Cool Art®</span></span>
+            </p>
+            <p class="text-[#A1A1A6] text-[9.5px] sm:text-[10.5px] font-normal">Agra Control Room • Version 7.5 • Latest Update: 01 Dec 2026</p>
+        </div>
+    </footer>
+
+    <!-- Hidden File Input for Updating Individual Card DP -->
+    <input type="file" id="cardDpFileInput" accept="image/*" class="hidden" onchange="handleCardDpUpload(event)">
+
+    <!-- ==================== MODAL 1: ADD / EDIT PROFILE CARD ==================== -->
+    <div id="cardModal" class="fixed inset-0 bg-black/35 backdrop-blur-md z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-[26px] max-w-md w-full p-6 shadow-2xl border border-black/[0.08] space-y-4">
+            <div class="flex items-center justify-between border-b border-black/[0.06] pb-3.5">
+                <h3 id="cardModalTitle" class="font-bold text-base text-[#1D1D1F] tracking-tight">Add / Edit Agra Profile Card</h3>
+                <button type="button" onclick="closeCardModal()" class="w-8 h-8 rounded-full bg-[#F5F5F7] hover:bg-black/10 flex items-center justify-center text-[#86868B] hover:text-[#1D1D1F] font-bold transition">✕</button>
+            </div>
+
+            <form id="cardForm" onsubmit="saveCardForm(event)" class="space-y-3.5">
+                <input type="hidden" id="editCardId">
+
+                <div>
+                    <label class="block text-xs font-semibold text-[#1D1D1F] mb-1">Select Editorial Bureau</label>
+                    <select id="cardBureauSelect" class="w-full px-3.5 py-2.5 rounded-xl border border-black/[0.1] text-xs font-semibold bg-[#F5F5F7] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#007AFF]/30">
+                        <option value="agra_leaders">Agra Public Representatives & Prominent Figures</option>
+                        <option value="agra_admin">Agra Police & District Administration</option>
+                        <option value="state">State Bureau (Uttar Pradesh Desk)</option>
+                        <option value="national">National Bureau (National Desk)</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-[#1D1D1F] mb-1">Name / Organization *</label>
+                    <input type="text" id="cardNameInput" required placeholder="e.g. S.P. Singh Baghel or Agra Police" class="w-full px-3.5 py-2 rounded-xl border border-black/[0.1] text-xs font-medium bg-[#F5F5F7] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#007AFF]/30">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-[#1D1D1F] mb-1">Designation / Category</label>
+                    <input type="text" id="cardRoleInput" placeholder="e.g. MP / Cabinet Minister / MLA / Police" class="w-full px-3.5 py-2 rounded-xl border border-black/[0.1] text-xs font-medium bg-[#F5F5F7] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#007AFF]/30">
+                </div>
+
+                <div class="space-y-2 pt-1">
+                    <p class="text-[11px] font-bold text-[#86868B] uppercase tracking-wider">Social Media Links</p>
+                    <input type="url" id="cardFbInput" placeholder="Facebook URL (https://www.facebook.com/...)" class="w-full px-3.5 py-2 rounded-xl border border-black/[0.1] text-xs font-medium bg-[#F5F5F7] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#007AFF]/30">
+                    <input type="url" id="cardXInput" placeholder="X / Twitter URL (https://x.com/...)" class="w-full px-3.5 py-2 rounded-xl border border-black/[0.1] text-xs font-medium bg-[#F5F5F7] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#007AFF]/30">
+                    <input type="url" id="cardIgInput" placeholder="Instagram URL (https://www.instagram.com/...)" class="w-full px-3.5 py-2 rounded-xl border border-black/[0.1] text-xs font-medium bg-[#F5F5F7] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#007AFF]/30">
+                </div>
+
+                <div class="flex items-center justify-end gap-2 pt-3 border-t border-black/[0.06]">
+                    <button type="button" onclick="closeCardModal()" class="px-4 py-2 rounded-full bg-[#F5F5F7] hover:bg-black/10 text-[#1D1D1F] text-xs font-semibold transition">Cancel</button>
+                    <button type="submit" class="px-5 py-2 rounded-full bg-[#007AFF] hover:bg-[#0066D6] text-white text-xs font-semibold shadow-xs transition">Save Card</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL 2: SPLIT-VIEW ORIGINAL & AI REGENERATED NEWS DRAFT BUILDER ==================== -->
+    <div id="draftModal" class="fixed inset-0 bg-black/40 backdrop-blur-md z-50 hidden items-center justify-center p-3 sm:p-4">
+        <div class="bg-white rounded-[26px] max-w-2xl w-full p-4 sm:p-6 shadow-2xl border border-black/[0.08] space-y-3.5 max-h-[92vh] overflow-y-auto apple-scroll">
+            <div class="flex items-center justify-between border-b border-black/[0.06] pb-3">
+                <div class="flex items-center gap-2">
+                    <span class="px-2.5 py-0.5 rounded-full bg-red-500/10 text-[#D70015] text-xs font-bold">✍️ Agra Editorial Studio</span>
+                    <h3 class="font-bold text-sm sm:text-base text-[#1D1D1F] tracking-tight">Original & Regenerated Copy</h3>
+                </div>
+                <button type="button" onclick="closeDraftModal()" class="w-8 h-8 rounded-full bg-[#F5F5F7] hover:bg-black/10 flex items-center justify-center text-[#86868B] hover:text-[#1D1D1F] font-bold transition">✕</button>
+            </div>
+
+            <!-- TOP BOX: ORIGINAL / RAW NEWS -->
+            <div class="space-y-1.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <label class="text-[11px] font-bold text-[#1D1D1F] uppercase tracking-wider flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+                        1. Original Source / Raw News
+                    </label>
+                    <div class="flex items-center gap-2">
+                        <button type="button" id="fetchFullArticleBtn" onclick="fetchFullOriginalArticle()" class="px-2.5 py-1 rounded-full bg-amber-500/15 hover:bg-amber-500/25 text-amber-900 text-[10.5px] font-bold transition flex items-center gap-1">
+                            <span>⚡ Fetch Full Article</span>
+                        </button>
+                        <a id="draftSourceLink" href="#" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold text-[#007AFF] hover:underline">Open Link ↗</a>
+                    </div>
+                </div>
+                <textarea id="originalDraftTextarea" rows="4" placeholder="Paste full news text or click 'Fetch Full Article' to pull the complete story..." class="w-full p-3 rounded-2xl bg-[#F5F5F7] border border-black/[0.08] text-xs font-medium text-[#1D1D1F] leading-relaxed focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/30"></textarea>
+            </div>
+
+            <!-- AI REGENERATE ACTION BAR -->
+            <div class="bg-gradient-to-r from-blue-500/[0.08] via-indigo-500/[0.06] to-purple-500/[0.08] border border-blue-200/70 rounded-2xl p-2.5 space-y-2">
+                <div class="flex items-center justify-between">
+                    <span class="text-[10.5px] font-bold text-[#1E3A8A]">✨ Regenerate into Revised News (Below Box):</span>
+                    <span id="aiRegenStatus" class="text-[10px] font-semibold text-[#007AFF] hidden">Generating...</span>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                    <button type="button" onclick="regenerateNewsCopy('rewrite')" class="px-3 py-1.5 rounded-full bg-[#007AFF] hover:bg-[#0066D6] text-white text-[11px] font-bold shadow-2xs transition">
+                        ✨ Rewrite News (संशोधित खबर)
+                    </button>
+                    <button type="button" onclick="regenerateNewsCopy('breaking')" class="px-3 py-1.5 rounded-full bg-[#FF3B30] hover:bg-[#D70015] text-white text-[11px] font-bold shadow-2xs transition">
+                        🚨 Breaking Alert
+                    </button>
+                    <button type="button" onclick="regenerateNewsCopy('social')" class="px-3 py-1.5 rounded-full bg-[#1D1D1F] hover:bg-black text-white text-[11px] font-bold shadow-2xs transition">
+                        📱 FB / X Post
+                    </button>
+                    <button type="button" onclick="regenerateNewsCopy('crisp')" class="px-3 py-1.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold shadow-2xs transition">
+                        📰 Press Summary
+                    </button>
+                </div>
+            </div>
+
+            <!-- BOTTOM BOX: OUR REVISED / REGENERATED NEWS -->
+            <div class="space-y-1.5">
+                <div class="flex items-center justify-between">
+                    <label class="text-[11px] font-bold text-[#047857] uppercase tracking-wider flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-[#34C759]"></span>
+                        2. Revised / Regenerated News Copy (Ready to Publish)
+                    </label>
+                    <button type="button" onclick="copyOriginalText()" class="text-[10.5px] font-semibold text-[#86868B] hover:text-[#1D1D1F]">Copy Original</button>
+                </div>
+                <textarea id="draftTextarea" rows="6" placeholder="Your revised / regenerated news copy will appear here..." class="w-full p-3.5 rounded-2xl bg-emerald-500/[0.04] border border-emerald-500/25 text-xs sm:text-sm font-medium text-[#1D1D1F] leading-relaxed focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/30"></textarea>
+            </div>
+
+            <div class="flex items-center justify-end gap-2 pt-2 border-t border-black/[0.06]">
+                <button type="button" onclick="closeDraftModal()" class="px-4 py-2 rounded-full bg-[#F5F5F7] hover:bg-black/10 text-[#1D1D1F] text-xs font-semibold transition">Close</button>
+                <button type="button" onclick="copyDraftText()" class="px-5 py-2 rounded-full bg-[#1D1D1F] hover:bg-black text-white text-xs font-semibold flex items-center gap-1.5 shadow-xs transition">
+                    <span>📋</span>
+                    <span>Copy Revised News</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== APPLE DYNAMIC PILL TOAST NOTIFICATION ==================== -->
+    <div id="toastBox" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[110] hidden px-4 py-2.5 rounded-full bg-[#1D1D1F]/95 text-white text-xs font-semibold shadow-xl backdrop-blur-md"></div>
+
+    <script>
+        // ==================== SOCIAL MEDIA SVG ICONS ====================
+        const ICON_FB = `<svg class="w-3.5 h-3.5 text-[#1877F2]" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>`;
+        const ICON_X = `<svg class="w-3 h-3 text-[#1D1D1F]" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>`;
+        const ICON_IG = `<svg class="w-3.5 h-3.5 text-[#E4405F]" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>`;
+
+        // ==================== DEFAULT AGRA PROFILE CARDS (PUBLIC FIGURES, LEADERS & ADMINISTRATION) ====================
+        const DEFAULT_CARDS = [
+            { id: 'ag_1', bureau: 'agra_leaders', name: 'Prof. S.P. Singh Baghel', role: 'Union Minister of State & MP Agra', dp: '', fb: 'https://www.facebook.com/spsinghbaghelbjp', x: 'https://x.com/spsinghbaghelpr', ig: 'https://www.instagram.com/spsinghbaghelbjp' },
+            { id: 'ag_2', bureau: 'agra_leaders', name: 'Baby Rani Maurya', role: 'Cabinet Minister, GoUP & MLA Agra Rural', dp: '', fb: 'https://www.facebook.com/babyranimaurya', x: 'https://x.com/babyranimaurya', ig: 'https://www.instagram.com/babyranimaurya' },
+            { id: 'ag_3', bureau: 'agra_leaders', name: 'Yogendra Upadhyaya', role: 'Cabinet Minister, GoUP & MLA Agra South', dp: '', fb: 'https://www.facebook.com/YogendraUpadhyayaBJP', x: 'https://x.com/YUpadhyayaBJP', ig: 'https://www.instagram.com/yogendraupadhyayabjp' },
+            { id: 'ag_4', bureau: 'agra_leaders', name: 'Rajkumar Chahar', role: 'MP Fatehpur Sikri (Agra)', dp: '', fb: 'https://www.facebook.com/RajkumarChaharBJP', x: 'https://x.com/RajkumarChahar', ig: 'https://www.instagram.com/rajkumarchaharbjp' },
+            { id: 'ag_5', bureau: 'agra_leaders', name: 'Navin Jain', role: 'Rajya Sabha MP & Former Mayor Agra', dp: '', fb: 'https://www.facebook.com/NavinJainBJP', x: 'https://x.com/NavinJainBJP', ig: 'https://www.instagram.com/navinjainbjp' },
+            { id: 'ag_6', bureau: 'agra_leaders', name: 'Hemlata Diwakar Kushwah', role: 'Mayor, Nagar Nigam Agra', dp: '', fb: 'https://www.facebook.com/HemlataDiwakarBJP', x: 'https://x.com/HemlataDiwakar', ig: 'https://www.instagram.com/hemlatadiwakarbjp' },
+            { id: 'ag_7', bureau: 'agra_leaders', name: 'Purushottam Khandelwal', role: 'MLA Agra North', dp: '', fb: 'https://www.facebook.com/PurushottamKhandelwalBJP', x: 'https://x.com/PKhandelwalBJP', ig: 'https://www.instagram.com/purushottamkhandelwalbjp' },
+            { id: 'ag_8', bureau: 'agra_leaders', name: 'Dr. Dharmpal Singh', role: 'MLA Etmadpur (Agra)', dp: '', fb: 'https://www.facebook.com/DrDharmpalSinghBJP', x: 'https://x.com/DrDharmpalBJP', ig: '' },
+            { id: 'ag_9', bureau: 'agra_leaders', name: 'Chaudhary Babulal', role: 'MLA Fatehpur Sikri (Agra)', dp: '', fb: 'https://www.facebook.com/ChaudharyBabulalBJP', x: 'https://x.com/ChBabulalBJP', ig: '' },
+            { id: 'ag_10', bureau: 'agra_leaders', name: 'Chhotelal Verma', role: 'MLA Fatehabad (Agra)', dp: '', fb: 'https://www.facebook.com/ChhotelalVermaMLA', x: '', ig: '' },
+            { id: 'ag_11', bureau: 'agra_leaders', name: 'Rani Pakshalika Singh', role: 'MLA Bah (Agra)', dp: '', fb: 'https://www.facebook.com/PakshalikaSingh', x: 'https://x.com/PakshalikaSingh', ig: '' },
+            { id: 'ag_12', bureau: 'agra_leaders', name: 'Dr. G.S. Dharmesh', role: 'MLA Agra Cantt', dp: '', fb: 'https://www.facebook.com/DrGSDharmesh', x: 'https://x.com/DrGSDharmesh', ig: '' },
+
+            { id: 'ad_1', bureau: 'agra_admin', name: 'Agra Police Commissionerate', role: 'Official Police HQ, Agra', dp: '', fb: 'https://www.facebook.com/agrapolice', x: 'https://x.com/agrapolice', ig: 'https://www.instagram.com/agrapolice' },
+            { id: 'ad_2', bureau: 'agra_admin', name: 'DM Agra (District Magistrate)', role: 'District Administration, Agra', dp: '', fb: 'https://www.facebook.com/dmagraup', x: 'https://x.com/dmagraup', ig: 'https://www.instagram.com/dmagraup' },
+            { id: 'ad_3', bureau: 'agra_admin', name: 'Agra Traffic Police', role: 'Traffic Management, Agra', dp: '', fb: 'https://www.facebook.com/agratrafficpolice', x: 'https://x.com/agratraffic', ig: '' },
+            { id: 'ad_4', bureau: 'agra_admin', name: 'Agra Nagar Nigam', role: 'Municipal Corporation, Agra', dp: '', fb: 'https://www.facebook.com/agranagarnigam', x: 'https://x.com/agranagarnigam', ig: '' },
+            { id: 'ad_5', bureau: 'agra_admin', name: 'Agra Development Authority (ADA)', role: 'Urban Development, Agra', dp: '', fb: 'https://www.facebook.com/adaagra', x: 'https://x.com/ada_agra', ig: '' },
+
+            { id: 's_1', bureau: 'state', name: 'CM Office, GoUP', role: 'Chief Minister Office, Uttar Pradesh', dp: '', fb: 'https://www.facebook.com/CMOfficeUP', x: 'https://x.com/CMOfficeUP', ig: 'https://www.instagram.com/cmofficeup' },
+            { id: 's_2', bureau: 'state', name: 'UP Police', role: 'Uttar Pradesh Police HQ', dp: '', fb: 'https://www.facebook.com/uppolice', x: 'https://x.com/Uppolice', ig: 'https://www.instagram.com/uppolice' },
+            { id: 'n_1', bureau: 'national', name: 'PIB India (Press Releases)', role: 'Press Information Bureau, Govt. of India', dp: '', fb: 'https://www.facebook.com/pibindia', x: 'https://x.com/PIB_India', ig: 'https://www.instagram.com/pibindia' },
+            { id: 'n_2', bureau: 'national', name: 'PMO India', role: 'Prime Minister Office, India', dp: '', fb: 'https://www.facebook.com/PMOIndia', x: 'https://x.com/PMOIndia', ig: 'https://www.instagram.com/pmoindia' }
+        ];
+
+        const STORAGE_KEY = 'skgb_agra_editorial_cards_v1';
+        let editorialCards = [];
+        let activeDpTargetId = null;
+
+        function loadCardsFromStorage() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed) && parsed.length > 0) {
+                        editorialCards = parsed;
+                        return;
+                    }
+                }
+            } catch (e) {}
+            editorialCards = JSON.parse(JSON.stringify(DEFAULT_CARDS));
+        }
+
+        function persistCardsToStorage() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(editorialCards));
+            } catch (e) {}
+        }
+
+        function getInitials(name) {
+            return (name || 'AG').split(' ').filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('');
+        }
+
+        // ==================== RENDER ALL 4 BUREAU DRAWERS ====================
+        function renderAllBureaus() {
+            const query = (document.getElementById('bureauSearchInput')?.value || '').trim().toLowerCase();
+            const bureaus = ['agra_leaders', 'agra_admin', 'state', 'national'];
+
+            const bureauCardThemes = {
+                agra_leaders: {
+                    cardBg: 'bg-gradient-to-r from-rose-50/90 via-white to-red-50/50 border-red-200/75 hover:border-red-300',
+                    avatarBg: 'from-[#FF3B30] to-[#B91C1C]'
+                },
+                agra_admin: {
+                    cardBg: 'bg-gradient-to-r from-sky-50/90 via-white to-blue-50/50 border-blue-200/75 hover:border-blue-300',
+                    avatarBg: 'from-[#007AFF] to-[#1D4ED8]'
+                },
+                state: {
+                    cardBg: 'bg-gradient-to-r from-amber-50/90 via-white to-orange-50/50 border-amber-200/75 hover:border-amber-300',
+                    avatarBg: 'from-[#FF9500] to-[#C2410C]'
+                },
+                national: {
+                    cardBg: 'bg-gradient-to-r from-emerald-50/90 via-white to-teal-50/50 border-emerald-200/75 hover:border-emerald-300',
+                    avatarBg: 'from-[#34C759] to-[#047857]'
+                }
+            };
+
+            bureaus.forEach(bureau => {
+                const grid = document.getElementById(`grid_${bureau}`);
+                const countBadge = document.getElementById(`count_${bureau}`);
+                if (!grid) return;
+
+                const allInBureau = editorialCards.filter(c => c.bureau === bureau);
+                if (countBadge) countBadge.textContent = allInBureau.length;
+
+                const filtered = query
+                    ? allInBureau.filter(c => (c.name || '').toLowerCase().includes(query) || (c.role || '').toLowerCase().includes(query))
+                    : allInBureau;
+
+                if (filtered.length === 0) {
+                    grid.innerHTML = `
+                        <div class="col-span-full py-6 text-center bg-white rounded-2xl border border-dashed border-gray-300">
+                            <p class="text-xs text-gray-500 font-semibold">No profile cards found in this desk.</p>
+                            <button type="button" onclick="openAddCardModal('${bureau}')" class="mt-2 px-3 py-1 rounded-full bg-gray-900 text-white text-xs font-bold">+ Add New Card</button>
+                        </div>
+                    `;
+                    return;
+                }
+
+                const theme = bureauCardThemes[bureau] || bureauCardThemes.agra_leaders;
+
+                grid.innerHTML = filtered.map(card => {
+                    const avatarHtml = card.dp
+                        ? `<img src="${card.dp}" alt="${card.name}" class="w-8 h-8 rounded-full object-cover border border-black/[0.1] shadow-2xs group-hover:ring-2 group-hover:ring-[#007AFF] transition">`
+                        : `<div class="w-8 h-8 rounded-full bg-gradient-to-b ${theme.avatarBg} text-white font-bold text-[11px] flex items-center justify-center shadow-2xs group-hover:ring-2 group-hover:ring-[#007AFF] transition">${getInitials(card.name)}</div>`;
+
+                    const fbBtn = card.fb
+                        ? `<a href="${card.fb}" target="_blank" rel="noopener noreferrer" class="w-7 h-7 rounded-full bg-blue-500/10 hover:bg-blue-500/20 flex items-center justify-center transition" title="Open Facebook Profile">${ICON_FB}</a>`
+                        : `<button type="button" onclick="openEditCardModal('${card.id}')" class="w-7 h-7 rounded-full bg-black/[0.03] hover:bg-black/[0.08] opacity-35 hover:opacity-80 flex items-center justify-center transition" title="Add Facebook Link">${ICON_FB}</button>`;
+
+                    const xBtn = card.x
+                        ? `<a href="${card.x}" target="_blank" rel="noopener noreferrer" class="w-7 h-7 rounded-full bg-black/[0.06] hover:bg-black/[0.12] flex items-center justify-center transition" title="Open X (Twitter)">${ICON_X}</a>`
+                        : `<button type="button" onclick="openEditCardModal('${card.id}')" class="w-7 h-7 rounded-full bg-black/[0.03] hover:bg-black/[0.08] opacity-35 hover:opacity-80 flex items-center justify-center transition" title="Add X Link">${ICON_X}</button>`;
+
+                    const igBtn = card.ig
+                        ? `<a href="${card.ig}" target="_blank" rel="noopener noreferrer" class="w-7 h-7 rounded-full bg-pink-500/10 hover:bg-pink-500/20 flex items-center justify-center transition" title="Open Instagram">${ICON_IG}</a>`
+                        : `<button type="button" onclick="openEditCardModal('${card.id}')" class="w-7 h-7 rounded-full bg-black/[0.03] hover:bg-black/[0.08] opacity-35 hover:opacity-80 flex items-center justify-center transition" title="Add Instagram Link">${ICON_IG}</button>`;
+
+                    return `
+                        <div class="${theme.cardBg} rounded-2xl border px-2.5 py-2 shadow-2xs hover:shadow-apple transition-all duration-200 flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-2.5 min-w-0 flex-1">
+                                <button type="button" onclick="triggerCardDpUpload('${card.id}')" class="relative group flex-shrink-0 cursor-pointer" title="Tap to update Profile Picture (DP)">
+                                    ${avatarHtml}
+                                </button>
+                                <div class="min-w-0">
+                                    <h4 class="font-bold text-[12.5px] sm:text-[13px] text-[#1D1D1F] tracking-tight truncate" title="${card.name}">${card.name}</h4>
+                                    <p class="text-[10px] text-[#86868B] truncate">${card.role || ''}</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-1 flex-shrink-0">
+                                ${fbBtn}
+                                ${xBtn}
+                                ${igBtn}
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            });
+
+            if (query) {
+                ['agra_leaders', 'agra_admin', 'state', 'national'].forEach(b => {
+                    const hasMatch = editorialCards.some(c => c.bureau === b && ((c.name || '').toLowerCase().includes(query) || (c.role || '').toLowerCase().includes(query)));
+                    if (hasMatch) openBureauDrawer(b);
+                });
+            }
+        }
+
+        // ==================== DRAWER ACCORDION CONTROLS ====================
+        function toggleBureauDrawer(bureau) {
+            const drawer = document.getElementById(`drawer_${bureau}`);
+            const body = document.getElementById(`body_${bureau}`);
+            if (!drawer || !body) return;
+            const isHidden = body.classList.contains('hidden');
+            if (isHidden) {
+                body.classList.remove('hidden');
+                drawer.classList.add('bureau-open');
+            } else {
+                body.classList.add('hidden');
+                drawer.classList.remove('bureau-open');
+            }
+        }
+
+        function openBureauDrawer(bureau) {
+            const drawer = document.getElementById(`drawer_${bureau}`);
+            const body = document.getElementById(`body_${bureau}`);
+            if (drawer && body) {
+                body.classList.remove('hidden');
+                drawer.classList.add('bureau-open');
+            }
+        }
+
+        // ==================== PROFILE DP & HEADER LOGO UPLOAD ====================
+        function triggerCardDpUpload(cardId) {
+            activeDpTargetId = cardId;
+            const input = document.getElementById('cardDpFileInput');
+            input.value = '';
+            input.click();
+        }
+
+        function handleCardDpUpload(event) {
+            const file = event.target.files?.[0];
+            if (!file || !activeDpTargetId) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const maxSize = 180;
+                    let w = img.width;
+                    let h = img.height;
+                    if (w > h) {
+                        if (w > maxSize) { h *= maxSize / w; w = maxSize; }
+                    } else {
+                        if (h > maxSize) { w *= maxSize / h; h = maxSize; }
+                    }
+                    canvas.width = w;
+                    canvas.height = h;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, w, h);
+                    const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.82);
+
+                    const card = editorialCards.find(c => c.id === activeDpTargetId);
+                    if (card) {
+                        card.dp = compressedDataUrl;
+                        persistCardsToStorage();
+                        renderAllBureaus();
+                        showToast(`✅ Profile picture (DP) updated for ${card.name}!`);
+                    }
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function handleLogoUpload(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const logoImg = document.getElementById('brandLogoImg');
+                const fallback = document.getElementById('logoTextFallback');
+                const loginLogo = document.getElementById('loginBrandLogoImg');
+                const loginFallback = document.getElementById('loginLogoFallback');
+                if (logoImg) {
+                    logoImg.src = e.target.result;
+                    logoImg.classList.remove('hidden');
+                }
+                if (fallback) fallback.classList.add('hidden');
+                if (loginLogo) {
+                    loginLogo.src = e.target.result;
+                    loginLogo.classList.remove('hidden');
+                }
+                if (loginFallback) loginFallback.classList.add('hidden');
+                showToast('✅ New header & login logo updated!');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // ==================== ADD / EDIT PROFILE CARDS ====================
+        function openAddCardModal(defaultBureau = 'agra_leaders') {
+            document.getElementById('cardModalTitle').textContent = 'Add New Agra Profile Card';
+            document.getElementById('editCardId').value = '';
+            document.getElementById('cardBureauSelect').value = defaultBureau;
+            document.getElementById('cardNameInput').value = '';
+            document.getElementById('cardRoleInput').value = '';
+            document.getElementById('cardFbInput').value = '';
+            document.getElementById('cardXInput').value = '';
+            document.getElementById('cardIgInput').value = '';
+
+            const modal = document.getElementById('cardModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function openEditCardModal(cardId) {
+            const card = editorialCards.find(c => c.id === cardId);
+            if (!card) return;
+
+            document.getElementById('cardModalTitle').textContent = 'Edit Agra Profile Card';
+            document.getElementById('editCardId').value = card.id;
+            document.getElementById('cardBureauSelect').value = card.bureau;
+            document.getElementById('cardNameInput').value = card.name || '';
+            document.getElementById('cardRoleInput').value = card.role || '';
+            document.getElementById('cardFbInput').value = card.fb || '';
+            document.getElementById('cardXInput').value = card.x || '';
+            document.getElementById('cardIgInput').value = card.ig || '';
+
+            const modal = document.getElementById('cardModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeCardModal() {
+            const modal = document.getElementById('cardModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function saveCardForm(event) {
+            event.preventDefault();
+            const editId = document.getElementById('editCardId').value;
+            const bureau = document.getElementById('cardBureauSelect').value;
+            const name = document.getElementById('cardNameInput').value.trim();
+            const role = document.getElementById('cardRoleInput').value.trim();
+            const fb = document.getElementById('cardFbInput').value.trim();
+            const x = document.getElementById('cardXInput').value.trim();
+            const ig = document.getElementById('cardIgInput').value.trim();
+
+            if (!name) return;
+
+            if (editId) {
+                const idx = editorialCards.findIndex(c => c.id === editId);
+                if (idx !== -1) {
+                    editorialCards[idx] = { ...editorialCards[idx], bureau, name, role, fb, x, ig };
+                    showToast(`✅ Card updated for "${name}"!`);
+                }
+            } else {
+                const newCard = {
+                    id: 'ag_card_' + Date.now(),
+                    bureau,
+                    name,
+                    role,
+                    dp: '',
+                    fb,
+                    x,
+                    ig
+                };
+                editorialCards.unshift(newCard);
+                openBureauDrawer(bureau);
+                showToast(`✅ Added "${name}" to Agra bureau!`);
+            }
+
+            persistCardsToStorage();
+            renderAllBureaus();
+            closeCardModal();
+        }
+
+        // ==================== 8 LIVE GOOGLE NEWS RADAR CARDS (AGRA EDITION) ====================
+        const REGIONAL_RADAR_FEEDS = [
+            {
+                key: 'agra_city',
+                containerId: 'radarList_agra_city',
+                tickerId: 'radarTicker_agra_city',
+                dateline: 'आगरा',
+                sortByNewest: true,
+                query: 'आगरा समाचार',
+                fallbackQueries: ['Agra news today'],
+                searchUrl: 'https://news.google.com/search?q=%E0%A4%86%E0%A4%97%E0%A4%B0%E0%A4%BE+%E0%A4%B8%E0%A4%AE%E0%A4%BE%E0%A4%9A%E0%A4%BE%E0%A4%B0&hl=hi&gl=IN&ceid=IN:hi'
+            },
+            {
+                key: 'agra_district',
+                containerId: 'radarList_agra_district',
+                tickerId: 'radarTicker_agra_district',
+                dateline: 'आगरा (पुलिस / प्रशासन)',
+                sortByNewest: true,
+                query: 'आगरा पुलिस OR फतेहाबाद OR एत्मादपुर OR बाह',
+                fallbackQueries: ['आगरा पुलिस समाचार'],
+                searchUrl: 'https://news.google.com/search?q=%E0%A4%86%E0%A4%97%E0%A4%B0%E0%A4%BE+%E0%A4%AA%E0%A5%81%E0%A4%B2%E0%A4%BF%E0%A4%B8&hl=hi&gl=IN&ceid=IN:hi'
+            },
+            {
+                key: 'up',
+                containerId: 'radarList_up',
+                tickerId: 'radarTicker_up',
+                dateline: 'उत्तर प्रदेश',
+                sortByNewest: true,
+                query: 'उत्तर प्रदेश बड़ी खबर',
+                searchUrl: 'https://news.google.com/search?q=%E0%A4%89%E0%A4%A4%E0%A5%8D%E0%A4%A4%E0%A4%B0+%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%A6%E0%A5%87%E0%A4%B6+%E0%A4%AC%E0%A4%A1%E0%A4%BC%E0%A5%80+%E0%A4%96%E0%A4%AC%E0%A4%B0&hl=hi&gl=IN&ceid=IN:hi'
+            },
+            {
+                key: 'national',
+                containerId: 'radarList_national',
+                tickerId: 'radarTicker_national',
+                dateline: 'नई दिल्ली / प्रेस रिलीज़',
+                sortByNewest: true,
+                query: 'PIB India प्रेस विज्ञप्ति भारत सरकार',
+                searchUrl: 'https://news.google.com/search?q=PIB+India+%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A5%87%E0%A4%B8+%E0%A4%B5%E0%A4%BF%E0%A4%9C%E0%A5%8D%E0%A4%9E%E0%A4%AA%E0%A5%8D%E0%A4%A4%E0%A4%BF&hl=hi&gl=IN&ceid=IN:hi'
+            }
+        ];
+
+        const NEWSPAPER_AGRA_FEEDS = [
+            {
+                key: 'agra_amarujala',
+                containerId: 'radarList_agra_amarujala',
+                tickerId: 'radarTicker_agra_amarujala',
+                paperName: 'अमर उजाला',
+                dateline: 'आगरा',
+                sortByNewest: true,
+                query: 'site:amarujala.com आगरा',
+                searchUrl: 'https://news.google.com/search?q=site%3Aamarujala.com+%E0%A4%86%E0%A4%97%E0%A4%B0%E0%A4%BE&hl=hi&gl=IN&ceid=IN:hi'
+            },
+            {
+                key: 'agra_bhaskar',
+                containerId: 'radarList_agra_bhaskar',
+                tickerId: 'radarTicker_agra_bhaskar',
+                paperName: 'दैनिक भास्कर',
+                dateline: 'आगरा',
+                sortByNewest: true,
+                query: 'site:bhaskar.com आगरा',
+                searchUrl: 'https://news.google.com/search?q=site%3Abhaskar.com+%E0%A4%86%E0%A4%97%E0%A4%B0%E0%A4%BE&hl=hi&gl=IN&ceid=IN:hi'
+            },
+            {
+                key: 'agra_jagran',
+                containerId: 'radarList_agra_jagran',
+                tickerId: 'radarTicker_agra_jagran',
+                paperName: 'दैनिक जागरण',
+                dateline: 'आगरा',
+                sortByNewest: true,
+                query: 'site:jagran.com आगरा',
+                searchUrl: 'https://news.google.com/search?q=site%3Ajagran.com+%E0%A4%86%E0%A4%97%E0%A4%B0%E0%A4%BE&hl=hi&gl=IN&ceid=IN:hi'
+            },
+            {
+                key: 'agra_hindustan',
+                containerId: 'radarList_agra_hindustan',
+                tickerId: 'radarTicker_agra_hindustan',
+                paperName: 'हिन्दुस्तान',
+                dateline: 'आगरा',
+                sortByNewest: true,
+                query: 'site:livehindustan.com आगरा',
+                searchUrl: 'https://news.google.com/search?q=site%3Alivehindustan.com+%E0%A4%86%E0%A4%97%E0%A4%B0%E0%A4%BE&hl=hi&gl=IN&ceid=IN:hi'
+            }
+        ];
+
+        const radarTickerTimers = {};
+        const RADAR_CACHE_PREFIX = 'skgb_agra_radar_v1_';
+        let CUSTOM_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzZ_WTy8U3K1BqIaw2IrgJUYBlFGGiraMC8DJXTkTEBqDO_gOl2GjpxveEQrvnf4wyzTg/exec';
+
+        function formatRelativeHindiTime(dateStr) {
+            if (!dateStr) return 'Latest';
+            const pub = new Date(dateStr);
+            if (isNaN(pub.getTime())) return 'Latest';
+            const now = new Date();
+            const diffHrs = Math.floor((now - pub) / (1000 * 60 * 60));
+            if (diffHrs < 1) return 'Just now';
+            if (diffHrs < 24) return `${diffHrs}h ago`;
+            if (diffHrs < 48) return 'Yesterday';
+            return pub.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
+        }
+
+        function parseGoogleRssXml(xmlText) {
+            const parser = new DOMParser();
+            const doc = parser.parseFromString(xmlText, 'text/xml');
+            const nodes = Array.from(doc.querySelectorAll('item'));
+            return nodes.map(node => ({
+                title: node.querySelector('title')?.textContent || '',
+                link: node.querySelector('link')?.textContent || '',
+                pubDate: node.querySelector('pubDate')?.textContent || '',
+                source: node.querySelector('source')?.textContent || ''
+            })).filter(i => i.title);
+        }
+
+        function fetchViaJsonp(googleRssUrl) {
+            return new Promise((resolve, reject) => {
+                const cbName = '__skgb_agra_cb_' + Math.random().toString(36).slice(2);
+                const script = document.createElement('script');
+                const timer = setTimeout(() => {
+                    cleanup();
+                    reject(new Error('jsonp timeout'));
+                }, 6000);
+
+                function cleanup() {
+                    clearTimeout(timer);
+                    delete window[cbName];
+                    if (script.parentNode) script.parentNode.removeChild(script);
+                }
+
+                window[cbName] = function(data) {
+                    cleanup();
+                    if (data && data.status === 'ok' && Array.isArray(data.items) && data.items.length > 0) {
+                        resolve(data.items.map(i => ({
+                            title: i.title || '',
+                            link: i.link || '',
+                            pubDate: i.pubDate || '',
+                            source: i.author || ''
+                        })));
+                    } else {
+                        reject(new Error('jsonp empty'));
+                    }
+                };
+
+                script.onerror = function() {
+                    cleanup();
+                    reject(new Error('jsonp error'));
+                };
+
+                script.src = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(googleRssUrl)}&callback=${cbName}`;
+                document.head.appendChild(script);
+            });
+        }
+
+        async function fetchRssWithTripleFallback(googleRssUrl) {
+            const fetchWithTimeout = (url) => {
+                const controller = new AbortController();
+                const timer = setTimeout(() => controller.abort(), 5000);
+                return fetch(url, { signal: controller.signal }).finally(() => clearTimeout(timer));
+            };
+
+            const pJsonp = fetchViaJsonp(googleRssUrl);
+
+            const p1 = (async () => {
+                const res = await fetchWithTimeout(`https://api.allorigins.win/get?url=${encodeURIComponent(googleRssUrl)}`);
+                if (!res.ok) throw new Error('p1 fail');
+                const json = await res.json();
+                const items = parseGoogleRssXml(json?.contents || '');
+                if (!items.length) throw new Error('p1 empty');
+                return items;
+            })();
+
+            const p2 = (async () => {
+                const res = await fetchWithTimeout(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(googleRssUrl)}`);
+                if (!res.ok) throw new Error('p2 fail');
+                const data = await res.json();
+                if (data.status !== 'ok' || !Array.isArray(data.items) || !data.items.length) throw new Error('p2 empty');
+                return data.items.map(i => ({
+                    title: i.title || '',
+                    link: i.link || '',
+                    pubDate: i.pubDate || '',
+                    source: i.author || ''
+                }));
+            })();
+
+            try {
+                return await Promise.any([pJsonp, p1, p2]);
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function startCardFlashTicker(feedCfg, cleanItems) {
+            const tickerEl = document.getElementById(feedCfg.tickerId);
+            if (!tickerEl || cleanItems.length === 0) return;
+
+            if (radarTickerTimers[feedCfg.key]) {
+                clearInterval(radarTickerTimers[feedCfg.key]);
+            }
+
+            let idx = 0;
+            tickerEl.classList.remove('hidden');
+            const updateTicker = () => {
+                const current = cleanItems[idx % cleanItems.length];
+                tickerEl.innerHTML = `<span class="text-amber-300 mr-1">⚡ FLASH:</span> ${current.cleanTitle}`;
+                const masterWire = document.getElementById('masterControlWire');
+                if (masterWire && feedCfg.key === 'agra_city') {
+                    masterWire.innerHTML = `<span class="text-amber-300 font-bold mr-1.5">[${feedCfg.dateline}]</span> ${current.cleanTitle}`;
+                }
+                idx++;
+            };
+            updateTicker();
+            radarTickerTimers[feedCfg.key] = setInterval(updateTicker, 4000);
+        }
+
+        function highlightHeadlineKeywords(text) {
+            if (!text) return '';
+            let out = text
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;');
+            // Highlight Agra / Taj / Fatehabad / Etmadpur / Bah (Red pill)
+            out = out.replace(/(आगरा|ताजनगरी|फतेहाबाद|एत्मादपुर|बाह|सिकंदरा|ताजगंज|Agra)/gi, '<span class="font-extrabold text-[#D70015] bg-red-500/12 px-1 rounded">$1</span>');
+            // Highlight Police / Commissionerate (Royal Blue pill)
+            out = out.replace(/(कमिश्नरेट|आगरा\s*पुलिस|पुलिस|प्रशासन|Police)/gi, '<span class="font-extrabold text-[#0055D4] bg-blue-500/12 px-1 rounded">$1</span>');
+            // Highlight Uttar Pradesh / UP (Saffron/Amber pill)
+            out = out.replace(/(उत्तर\s*प्रदेश|यूपी|Uttar\s*Pradesh|\bUP\b)/gi, '<span class="font-extrabold text-[#C2410C] bg-orange-500/12 px-1 rounded">$1</span>');
+            // Highlight National / India / Bharat / PIB (Emerald pill)
+            out = out.replace(/(राष्ट्रीय|भारत\s*सरकार|भारत|देश|National|India|PIB)/gi, '<span class="font-extrabold text-[#047857] bg-emerald-500/12 px-1 rounded">$1</span>');
+            return out;
+        }
+
+        function renderRadarItemsToCard(feedCfg, rawItems) {
+            const container = document.getElementById(feedCfg.containerId);
+            if (!container) return;
+
+            const sortedRaw = [...rawItems].sort((a, b) => {
+                const ta = a.pubDate ? new Date(a.pubDate).getTime() : 0;
+                const tb = b.pubDate ? new Date(b.pubDate).getTime() : 0;
+                return (isNaN(tb) ? 0 : tb) - (isNaN(ta) ? 0 : ta);
+            });
+
+            const cleanItems = sortedRaw.slice(0, 8).map(item => {
+                const rawTitle = (item.title || '').trim();
+                const parts = rawTitle.split(' - ');
+                const extractedSource = parts.length > 1 ? parts.pop().trim() : (item.source || feedCfg.paperName || 'Google News');
+                const cleanTitle = parts.join(' - ').trim() || rawTitle;
+                return {
+                    cleanTitle,
+                    source: extractedSource,
+                    link: item.link || feedCfg.searchUrl,
+                    timeLabel: formatRelativeHindiTime(item.pubDate)
+                };
+            });
+
+            if (cleanItems.length === 0) {
+                container.innerHTML = `
+                    <div class="py-5 text-center space-y-2.5">
+                        <p class="text-[11px] font-medium text-[#86868B]">Live preview temporarily unavailable.</p>
+                        <a href="${feedCfg.searchUrl}" target="_blank" rel="noopener noreferrer" class="inline-block px-3.5 py-1.5 rounded-full bg-[#1D1D1F] text-white text-[11px] font-semibold shadow-2xs">Open on Google News ↗</a>
+                    </div>
+                `;
+                return;
+            }
+
+            startCardFlashTicker(feedCfg, cleanItems);
+
+            container.innerHTML = cleanItems.map((news, idx) => `
+                <div class="${idx === 0 ? '' : 'pt-1.5 sm:pt-2.5'} group flex items-start justify-between gap-1.5 sm:gap-2">
+                    <div class="min-w-0 flex-1">
+                        <a href="${news.link}" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#1D1D1F] group-hover:text-[#007AFF] leading-snug block transition text-[11px] sm:text-[12.5px]">
+                            ${highlightHeadlineKeywords(news.cleanTitle)}
+                        </a>
+                        <div class="flex items-center gap-1.5 mt-0.5 sm:mt-1 text-[9.5px] sm:text-[10.5px] text-[#86868B] font-medium">
+                            <span class="px-1.5 py-0.5 rounded-md bg-black/[0.04] text-[#1D1D1F]/75 font-semibold">${news.timeLabel}</span>
+                            <span class="truncate">${news.source}</span>
+                        </div>
+                    </div>
+                    <button type="button" onclick="openDraftFromGoogleNews('${encodeURIComponent(news.cleanTitle)}', '${encodeURIComponent(feedCfg.dateline)}', '${encodeURIComponent(news.link)}')" class="flex-shrink-0 w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-amber-500/12 hover:bg-amber-500/25 text-amber-800 flex items-center justify-center text-[10px] sm:text-[11px] transition" title="Prepare News Copy">
+                        ✍️
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function fetchViaAppsScriptJsonp(scriptUrl) {
+            return new Promise((resolve, reject) => {
+                const cbName = '__skgb_gas_agra_cb_' + Math.random().toString(36).slice(2);
+                const script = document.createElement('script');
+                const timer = setTimeout(() => {
+                    cleanup();
+                    reject(new Error('Apps Script JSONP timeout'));
+                }, 8000);
+
+                function cleanup() {
+                    clearTimeout(timer);
+                    delete window[cbName];
+                    if (script.parentNode) script.parentNode.removeChild(script);
+                }
+
+                window[cbName] = function(data) {
+                    cleanup();
+                    if (data && data.feeds) {
+                        resolve(data);
+                    } else {
+                        reject(new Error('Apps Script JSONP invalid payload'));
+                    }
+                };
+
+                script.onerror = function() {
+                    cleanup();
+                    reject(new Error('Apps Script JSONP script error'));
+                };
+
+                const sep = scriptUrl.includes('?') ? '&' : '?';
+                script.src = `${scriptUrl}${sep}city=agra&callback=${cbName}&v=${Date.now()}`;
+                document.head.appendChild(script);
+            });
+        }
+
+        async function loadSingleRadarFeed(feedCfg, forceRefresh = false) {
+            const cacheKey = RADAR_CACHE_PREFIX + feedCfg.key;
+
+            if (!forceRefresh) {
+                try {
+                    const cachedRaw = localStorage.getItem(cacheKey);
+                    if (cachedRaw) {
+                        const cached = JSON.parse(cachedRaw);
+                        if (cached && Array.isArray(cached.items) && cached.items.length > 0 && (Date.now() - cached.ts < 8 * 60 * 1000)) {
+                            renderRadarItemsToCard(feedCfg, cached.items);
+                            return;
+                        }
+                    }
+                } catch (e) {}
+            }
+
+            const sortParam = feedCfg.sortByNewest ? '&scoring=n' : '';
+            const googleRssUrl = `https://news.google.com/rss/search?q=${encodeURIComponent(feedCfg.query)}&hl=hi&gl=IN&ceid=IN:hi${sortParam}`;
+            let items = await fetchRssWithTripleFallback(googleRssUrl);
+
+            if (items.length === 0 && feedCfg.fallbackQueries && feedCfg.fallbackQueries.length > 0) {
+                for (const fbQuery of feedCfg.fallbackQueries) {
+                    const fbUrl = `https://news.google.com/rss/search?q=${encodeURIComponent(fbQuery)}&hl=hi&gl=IN&ceid=IN:hi${sortParam}`;
+                    items = await fetchRssWithTripleFallback(fbUrl);
+                    if (items.length > 0) break;
+                }
+            }
+
+            if (items.length > 0) {
+                try {
+                    localStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), items }));
+                } catch (e) {}
+            }
+
+            renderRadarItemsToCard(feedCfg, items);
+        }
+
+        async function loadAllGoogleNewsRadars(forceRefresh = false) {
+            const allFeeds = [...REGIONAL_RADAR_FEEDS, ...NEWSPAPER_AGRA_FEEDS];
+
+            if (!forceRefresh) {
+                let allCached = true;
+                allFeeds.forEach(feedCfg => {
+                    try {
+                        const cachedRaw = localStorage.getItem(RADAR_CACHE_PREFIX + feedCfg.key);
+                        if (cachedRaw) {
+                            const cached = JSON.parse(cachedRaw);
+                            if (cached && Array.isArray(cached.items) && cached.items.length > 0 && (Date.now() - cached.ts < 8 * 60 * 1000)) {
+                                renderRadarItemsToCard(feedCfg, cached.items);
+                                return;
+                            }
+                        }
+                        allCached = false;
+                    } catch (e) { allCached = false; }
+                });
+                if (allCached) return;
+            }
+
+            if (CUSTOM_APPS_SCRIPT_URL && CUSTOM_APPS_SCRIPT_URL.startsWith('http')) {
+                try {
+                    const data = await fetchViaAppsScriptJsonp(CUSTOM_APPS_SCRIPT_URL);
+                    if (data && data.feeds && Array.isArray(data.feeds.agra_city) && data.feeds.agra_city.length > 0) {
+                        allFeeds.forEach(feedCfg => {
+                            const items = data.feeds[feedCfg.key] || [];
+                            if (items.length > 0) {
+                                try {
+                                    localStorage.setItem(RADAR_CACHE_PREFIX + feedCfg.key, JSON.stringify({ ts: Date.now(), items }));
+                                } catch (e) {}
+                            }
+                            renderRadarItemsToCard(feedCfg, items);
+                        });
+                        return;
+                    }
+                } catch (e) {}
+            }
+
+            await Promise.allSettled(allFeeds.map(feedCfg => loadSingleRadarFeed(feedCfg, forceRefresh)));
+        }
+
+        // ==================== SPLIT-VIEW ORIGINAL & AI REGENERATED DRAFT MODAL ====================
+        let currentDraftLocation = 'आगरा';
+        let currentDraftUrl = '';
+
+        function openDraftFromGoogleNews(encodedHeadline, encodedLocation, encodedLink) {
+            const headline = decodeURIComponent(encodedHeadline || '');
+            const location = decodeURIComponent(encodedLocation || 'आगरा');
+            const link = decodeURIComponent(encodedLink || '#');
+
+            currentDraftLocation = location;
+            currentDraftUrl = (link && link !== '#') ? link : '';
+
+            const origBox = document.getElementById('originalDraftTextarea');
+            if (origBox) {
+                origBox.value = `${headline}\n\nस्रोत स्थान: ${location}\n(पूरी खबर खींचने के लिए ऊपर '⚡ Fetch Full Article' दबाएं या मूल खबर यहाँ पेस्ट करें)`;
+            }
+
+            const draftText = `${headline}\n\n${location} | सब कुछ घर बैठे न्यूज़ ब्यूरो:\n${headline} को लेकर ताजनगरी में चर्चा तेज हो गई है। प्राप्त जानकारी के अनुसार संबंधित मामले में आवश्यक कार्रवाई एवं अपडेट सामने आ रहे हैं।\n\n— रिपोर्ट: सब कुछ घर बैठे न्यूज़ डेस्क (आगरा)`;
+            document.getElementById('draftTextarea').value = draftText;
+
+            const sourceEl = document.getElementById('draftSourceLink');
+            sourceEl.href = link || '#';
+
+            const modal = document.getElementById('draftModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            if (currentDraftUrl) {
+                fetchFullOriginalArticle(true);
+            }
+        }
+
+        async function fetchFullOriginalArticle(silent = false) {
+            const origBox = document.getElementById('originalDraftTextarea');
+            const btn = document.getElementById('fetchFullArticleBtn');
+            if (!origBox) return;
+
+            if (!currentDraftUrl || currentDraftUrl === '#') {
+                if (!silent) showToast('ℹ️ No external link attached — paste your raw news directly in the top box.');
+                return;
+            }
+
+            if (btn) btn.textContent = '⏳ Fetching...';
+            try {
+                const res = await fetch(`https://api.allorigins.win/get?url=${encodeURIComponent(currentDraftUrl)}`);
+                if (res.ok) {
+                    const data = await res.json();
+                    const html = data?.contents || '';
+                    if (html) {
+                        const doc = new DOMParser().parseFromString(html, 'text/html');
+                        const paragraphs = Array.from(doc.querySelectorAll('article p, .story-content p, .article-body p, p'))
+                            .map(p => (p.textContent || '').replace(/\s+/g, ' ').trim())
+                            .filter(t => t.length > 45 && !/cookie|subscribe|advertisement|copyright|whatsapp/i.test(t));
+
+                        const uniqueParas = [...new Set(paragraphs)].slice(0, 8);
+                        if (uniqueParas.length > 0) {
+                            origBox.value = uniqueParas.join('\n\n');
+                            if (!silent) showToast('✅ Full article paragraphs loaded in the top box!');
+                        } else if (!silent) {
+                            showToast('⚠️ Publisher blocked auto-read. Open link & paste text into top box.');
+                        }
+                    }
+                }
+            } catch (e) {
+                if (!silent) showToast('⚠️ Could not auto-fetch article. Please paste text in top box.');
+            } finally {
+                if (btn) btn.innerHTML = '<span>⚡ Fetch Full Article</span>';
+            }
+        }
+
+        async function regenerateNewsCopy(mode = 'rewrite') {
+            const origText = (document.getElementById('originalDraftTextarea')?.value || '').trim();
+            const revisedBox = document.getElementById('draftTextarea');
+            const statusEl = document.getElementById('aiRegenStatus');
+
+            if (!origText) {
+                showToast('⚠️ Please enter or paste the original news in the top box first.');
+                return;
+            }
+
+            if (statusEl) {
+                statusEl.textContent = '✨ Rewriting in Hindi...';
+                statusEl.classList.remove('hidden');
+            }
+
+            const modePrompts = {
+                rewrite: 'Rewrite this Hindi news report completely in fresh, natural, copyright-free journalistic Hindi for "सब कुछ घर बैठे न्यूज़" (Sab Kuch Ghar Baithe News - Agra Desk). Keep all facts, names, and locations accurate, with a sharp headline and 2-3 clean paragraphs.',
+                breaking: 'Convert this news into an urgent, crisp Hindi Breaking News alert with bullet points for "सब कुछ घर बैठे न्यूज़".',
+                social: 'Write an engaging Hindi Facebook & X (Twitter) news post based on this news for "सब कुछ घर बैठे न्यूज़", including a strong hook and 4-5 relevant Hindi/English hashtags (like #Agra #TajNagari #UPNews).',
+                crisp: 'Summarize this news into a crisp 60-to-80-word Hindi newspaper brief with dateline and byline "— सब कुछ घर बैठे न्यूज़ डेस्क (आगरा)".'
+            };
+
+            const systemPrompt = 'You are the Senior Hindi News Editor for "Sab Kuch Ghar Baithe News" (Agra, Uttar Pradesh). Always output clean, ready-to-publish Hindi news copy without markdown asterisks or extra commentary.';
+            const userQuery = `${modePrompts[mode] || modePrompts.rewrite}\n\nDateline: ${currentDraftLocation}\nOriginal News:\n${origText}`;
+
+            const apiKey = "";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+            try {
+                let response = null;
+                for (let attempt = 0; attempt < 3; attempt++) {
+                    response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            contents: [{ parts: [{ text: userQuery }] }],
+                            systemInstruction: { parts: [{ text: systemPrompt }] }
+                        })
+                    });
+                    if (response.ok) break;
+                    await new Promise(r => setTimeout(r, 1000 * Math.pow(2, attempt)));
+                }
+
+                if (response && response.ok) {
+                    const result = await response.json();
+                    const generated = result?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+                    if (generated && revisedBox) {
+                        revisedBox.value = generated;
+                        showToast('✅ Revised news copy regenerated in the bottom box!');
+                        return;
+                    }
+                }
+                throw new Error('AI fallback');
+            } catch (err) {
+                const lines = origText.split('\n').map(l => l.trim()).filter(Boolean);
+                const head = lines[0] || 'ताज़ा समाचार';
+                const body = lines.slice(1).join(' ') || head;
+                if (revisedBox) {
+                    if (mode === 'social') {
+                        revisedBox.value = `🚨 बड़ी खबर | ${head}\n\n${currentDraftLocation}: ${body}\n\nजुड़े रहें — सब कुछ घर बैठे न्यूज़ के साथ\n#Agra #TajNagari #UPNews #SabKuchGharBaitheNews`;
+                    } else if (mode === 'breaking') {
+                        revisedBox.value = `🔴 BREAKING NEWS | ${currentDraftLocation}\n\n• ${head}\n• ${body}\n\n— सब कुछ घर बैठे न्यूज़ ब्यूरो (आगरा)`;
+                    } else {
+                        revisedBox.value = `${head}\n\n${currentDraftLocation} | सब कुछ घर बैठे न्यूज़ ब्यूरो:\n${body}\n\n— संपादकीय डेस्क, सब कुछ घर बैठे न्यूज़ (आगरा)`;
+                    }
+                }
+                showToast('✅ Revised draft formatted in the bottom box!');
+            } finally {
+                if (statusEl) statusEl.classList.add('hidden');
+            }
+        }
+
+        function closeDraftModal() {
+            const modal = document.getElementById('draftModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function copyOriginalText() {
+            const textarea = document.getElementById('originalDraftTextarea');
+            if (!textarea) return;
+            textarea.select();
+            document.execCommand('copy');
+            showToast('📋 Original news copied!');
+        }
+
+        function copyDraftText() {
+            const textarea = document.getElementById('draftTextarea');
+            if (!textarea) return;
+            textarea.select();
+            document.execCommand('copy');
+            showToast('📋 Revised news copy copied to clipboard!');
+        }
+
+        function openBlankDraftModal() {
+            currentDraftLocation = 'आगरा';
+            currentDraftUrl = '';
+            const origBox = document.getElementById('originalDraftTextarea');
+            if (origBox) origBox.value = '';
+            document.getElementById('draftTextarea').value = `आगरा | सब कुछ घर बैठे न्यूज़ ब्यूरो:\n\n[यहाँ आपकी संशोधित या नई खबर तैयार होगी...]\n\n— रिपोर्ट: सब कुछ घर बैठे न्यूज़ डेस्क (आगरा)`;
+            const sourceEl = document.getElementById('draftSourceLink');
+            sourceEl.href = 'https://news.google.com/search?q=%E0%A4%86%E0%A4%97%E0%A4%B0%E0%A4%BE&hl=hi&gl=IN&ceid=IN:hi';
+
+            const modal = document.getElementById('draftModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function handleQuickWebNewsSearch(event) {
+            event.preventDefault();
+            const q = (document.getElementById('quickWebNewsInput')?.value || '').trim();
+            if (!q) return;
+            const url = `https://news.google.com/search?q=${encodeURIComponent(q)}&hl=hi&gl=IN&ceid=IN:hi`;
+            window.open(url, '_blank', 'noopener,noreferrer');
+        }
+
+        let isNightComfortMode = false;
+        function toggleAppleThemeMode() {
+            isNightComfortMode = !isNightComfortMode;
+            const btn = document.getElementById('themeToggleBtn');
+            if (isNightComfortMode) {
+                document.body.style.filter = 'invert(0.92) hue-rotate(180deg)';
+                document.querySelectorAll('img').forEach(img => img.style.filter = 'invert(1) hue-rotate(180deg)');
+                if (btn) btn.textContent = '☀️';
+                showToast('🌙 Night Eye-Comfort Mode enabled');
+            } else {
+                document.body.style.filter = '';
+                document.querySelectorAll('img').forEach(img => img.style.filter = '');
+                if (btn) btn.textContent = '🌙';
+                showToast('☀️ Day Light Mode enabled');
+            }
+        }
+
+        // ==================== UTILITIES & CLOCK ====================
+        function showToast(message) {
+            const toast = document.getElementById('toastBox');
+            toast.textContent = message;
+            toast.classList.remove('hidden');
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3500);
+        }
+
+        function updateLiveClock() {
+            const el = document.getElementById('liveClock');
+            if (!el) return;
+            const now = new Date();
+            el.textContent = now.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' }) + ' • ' + now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        }
+
+        // ==================== INTERNAL LOGIN & ANTI-COPY SECURITY ====================
+        const EDITORIAL_ACCESS_PIN = '2026';
+        const AUTH_SESSION_KEY = 'skgb_editorial_unlocked_v1';
+
+        function checkEditorialAuth() {
+            const gate = document.getElementById('editorialLoginGate');
+            if (!gate) return;
+            try {
+                if (sessionStorage.getItem(AUTH_SESSION_KEY) === 'true') {
+                    gate.classList.add('hidden');
+                    return;
+                }
+            } catch (e) {}
+            gate.classList.remove('hidden');
+        }
+
+        function handleEditorialLogin(event) {
+            event.preventDefault();
+            const input = document.getElementById('editorialPinInput');
+            const deskSelect = document.getElementById('editorialDeskSelect');
+            const err = document.getElementById('loginErrorMsg');
+            const val = (input?.value || '').trim();
+            const selectedDesk = deskSelect ? deskSelect.value : 'agra';
+
+            if (val === EDITORIAL_ACCESS_PIN) {
+                try { sessionStorage.setItem(AUTH_SESSION_KEY, 'true'); } catch (e) {}
+                if (selectedDesk === 'aligarh') {
+                    window.location.href = 'index.html';
+                    return;
+                }
+                document.getElementById('editorialLoginGate').classList.add('hidden');
+                if (err) err.classList.add('hidden');
+                input.value = '';
+                showToast('🔓 Welcome to Agra Editorial Control Room');
+            } else {
+                if (err) err.classList.remove('hidden');
+                input.value = '';
+                input.focus();
+            }
+        }
+
+        function switchEditorialLocation(targetDesk) {
+            if (targetDesk === 'aligarh') {
+                window.location.href = 'index.html';
+            }
+        }
+
+        function lockControlRoom() {
+            try { sessionStorage.removeItem(AUTH_SESSION_KEY); } catch (e) {}
+            const gate = document.getElementById('editorialLoginGate');
+            if (gate) gate.classList.remove('hidden');
+            showToast('🔒 Control Room Locked');
+        }
+
+        document.addEventListener('keydown', function(e) {
+            const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : '';
+            const isEditable = tag === 'INPUT' || tag === 'TEXTAREA';
+            const key = (e.key || '').toLowerCase();
+
+            if (e.key === 'F12' || e.keyCode === 123) {
+                e.preventDefault();
+                return false;
+            }
+            if ((e.ctrlKey || e.metaKey) && e.shiftKey && ['i', 'j', 'c', 'k'].includes(key)) {
+                e.preventDefault();
+                return false;
+            }
+            if ((e.ctrlKey || e.metaKey) && ['u', 's', 'p'].includes(key)) {
+                e.preventDefault();
+                return false;
+            }
+            if (!isEditable && (e.ctrlKey || e.metaKey) && ['c', 'x', 'a'].includes(key)) {
+                e.preventDefault();
+                return false;
+            }
+        });
+
+        document.addEventListener('copy', function(e) {
+            const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : '';
+            if (tag !== 'INPUT' && tag !== 'TEXTAREA') {
+                e.preventDefault();
+            }
+        });
+
+        window.onload = function() {
+            checkEditorialAuth();
+            loadCardsFromStorage();
+            updateLiveClock();
+            setInterval(updateLiveClock, 1000);
+            renderAllBureaus();
+            loadAllGoogleNewsRadars(false);
+            setInterval(() => loadAllGoogleNewsRadars(false), 10 * 60 * 1000);
+        };
+    </script>
+</body>
+</html>
