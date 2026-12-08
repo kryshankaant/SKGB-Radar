@@ -1,0 +1,27 @@
+{
+"id": "./index.html",
+"name": "CoolArt®",
+"short_name": "CoolArt®",
+"description": "CoolArt® Commercial Billing & Cloud Ledger",
+"start_url": "./index.html",
+"scope": "./",
+"display": "standalone",
+"orientation": "portrait",
+"background_color": "#0b162c",
+"theme_color": "#0f2454",
+"prefer_related_applications": false,
+"icons": [
+{
+"src": "fevicon.png",
+"sizes": "1000x1000",
+"type": "image/png",
+"purpose": "any"
+},
+{
+"src": "fevicon.png",
+"sizes": "1000x1000",
+"type": "image/png",
+"purpose": "maskable"
+}
+]
+}
