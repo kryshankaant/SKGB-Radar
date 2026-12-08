@@ -1,27 +1,25 @@
 {
-"id": "./index.html",
-"name": "CoolArt®",
-"short_name": "CoolArt®",
-"description": "CoolArt® Commercial Billing & Cloud Ledger",
+"name": "Sab Kuch Ghar Baithe News — Editorial Control Room",
+"short_name": "SKGB Radar",
+"description": "Internal Editorial Control Room & Live News Radar for Sab Kuch Ghar Baithe News",
 "start_url": "./index.html",
 "scope": "./",
 "display": "standalone",
-"orientation": "portrait",
-"background_color": "#0b162c",
-"theme_color": "#0f2454",
-"prefer_related_applications": false,
+"orientation": "portrait-primary",
+"background_color": "#F5F5F7",
+"theme_color": "#E31E24",
 "icons": [
 {
-"src": "fevicon.png",
-"sizes": "1000x1000",
-"type": "image/png",
+"src": "skgb%20radar.jpg",
+"sizes": "192x192",
+"type": "image/jpeg",
 "purpose": "any"
 },
 {
-"src": "fevicon.png",
-"sizes": "1000x1000",
-"type": "image/png",
-"purpose": "maskable"
+"src": "skgb%20radar.jpg",
+"sizes": "512x512",
+"type": "image/jpeg",
+"purpose": "any maskable"
 }
 ]
 }
