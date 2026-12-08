@@ -4,6 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sab Kuch Ghar Baithe News — Agra Editorial Control Room</title>
+    <!-- PWA App Manifest & Mobile App Icons (skgb radar.jpg) -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#E31E24">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SKGB Radar">
+    <link rel="icon" type="image/jpeg" href="skgb%20radar.jpg">
+    <link rel="apple-touch-icon" href="skgb%20radar.jpg">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Plus Jakarta Sans, Inter & Hind -->
@@ -1727,6 +1736,9 @@
             renderAllBureaus();
             loadAllGoogleNewsRadars(false);
             setInterval(() => loadAllGoogleNewsRadars(false), 10 * 60 * 1000);
+            if ('serviceWorker' in navigator) {
+                navigator.serviceWorker.register('./sw.js').catch(() => {});
+            }
         };
     </script>
 </body>
